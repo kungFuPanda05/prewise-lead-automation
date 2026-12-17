@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 from pydantic import ValidationError
 
 from .policy import SERVICE_WORDS, Inspection
-from .schema import Contact, Extraction, Intent, LeadEvent, Qualification, Risk, ServiceType
+from .schema import EMAIL, PHONE, Contact, Extraction, Intent, LeadEvent, Qualification, Risk, ServiceType
 
 PROMPTS = Path(__file__).with_name("prompts")
 VARIANTS = ("v1", "v2")
@@ -97,7 +97,7 @@ def body_contact(text: str, attr: str, span: str | None) -> str | None:
     # A quoted name, forwarded address or number is insufficient as a destination.
     if not span or not re.search(
         r"(?:my (?:email|number|phone)(?: is)?|(?:email|call|reach|contact) me (?:at|on))\s*[:=]?\s*"
-        + re.escape(span) + r"(?![\w@+.])", text, re.I,
+        + re.escape(span) + r"(?![\w@+]|\.[\w-])", text, re.I,
     ):
         return None
     try:
@@ -131,8 +131,20 @@ def ground(event: LeadEvent, inspection: Inspection, extraction: Extraction) -> 
 
 
 def skip_model(event: LeadEvent, inspection: Inspection) -> Qualified:
+    contact = event.contact
+    if inspection.risk == Risk.OPT_OUT:
+        # Suppression must work for an explicitly supplied address even when inference is bypassed.
+        identities = {}
+        for attr, pattern in (("email", EMAIL), ("phone", PHONE)):
+            if getattr(contact, attr) is None:
+                for match in pattern.finditer(inspection.text):
+                    value = body_contact(inspection.text, attr, match[0])
+                    if value:
+                        identities[attr] = value
+                        break
+        contact = contact.model_copy(update=identities)
     return Qualified(Qualification(company=event.company, location=event.location),
-                     event.contact, inspection.risk, "none", "policy")
+                     contact, inspection.risk, "none", "policy")
 
 
 def model_summary(value: Extraction) -> dict:

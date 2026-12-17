@@ -160,6 +160,8 @@ class Workflow:
         else:
             lead.contact = merge_contact(lead.contact, qualified.contact)
             record_identities(conn, lead.id, qualified.contact)
+            if qualified.risk in {Risk.SENSITIVE, Risk.OPT_OUT}:
+                lead.qualification = merge_facts(lead.qualification, qualified.facts)
             route = self._process(conn, lead, event, qualified, choice, now)
 
         if lead.decision is None:

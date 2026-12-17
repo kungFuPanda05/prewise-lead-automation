@@ -7,7 +7,7 @@ A services team should prioritize leads with a deliverable it can support, a cre
 | In-scope need | 30 | A quoted deliverable in websites, automation, integration or analytics |
 | Commercial intent | 20 | Quoted purchase interest, request for a quote or substantive project update |
 | Budget | 20 | A stated amount with currency or a statement that funds are approved |
-| Timing | 20 | A grounded deadline within 30 days on the business calendar |
+| Timing | 20 | A grounded deadline within 30 calendar days in IST |
 | Decision authority | 10 | A stated owner, founder, director, approver or equivalent |
 
 **Hot** requires at least 85 points and positive evidence for fit, intent, funding and timing. Authority raises confidence from 0.89 to 0.97. A funded urgent project can reach sales even if the buyer has yet to name an approver.
