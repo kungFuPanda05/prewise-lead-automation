@@ -12,7 +12,7 @@ from urllib.request import Request, urlopen
 
 from pydantic import ValidationError
 
-from .policy import SERVICE_WORDS, Inspection
+from .policy import SERVICE_WORDS, UNCONFIRMED_BUDGET, Inspection
 from .schema import EMAIL, PHONE, Contact, Extraction, Intent, LeadEvent, Qualification, Risk, ServiceType
 
 PROMPTS = Path(__file__).with_name("prompts")
@@ -106,6 +106,17 @@ def body_contact(text: str, attr: str, span: str | None) -> str | None:
         return None
 
 
+def budget_evidence(text: str, span: str | None) -> str | None:
+    quoted = proven(text, span)
+    if quoted is None:
+        return None
+    for sentence in re.split(r"(?<=[.!?;])\s+", text):
+        if quoted.casefold() in sentence.casefold() and UNCONFIRMED_BUDGET.search(sentence):
+            # Preserve a nearby qualifier even if the model returned only the amount.
+            return sentence
+    return quoted
+
+
 def ground(event: LeadEvent, inspection: Inspection, extraction: Extraction) -> tuple[Qualification, Contact, Risk]:
     text = inspection.text
     need = proven(text, extraction.need)
@@ -118,7 +129,7 @@ def ground(event: LeadEvent, inspection: Inspection, extraction: Extraction) -> 
         risk = extraction.risk
     facts = Qualification(
         service=service, intent=intent, need=need,
-        budget=proven(text, extraction.budget), timeline=proven(text, extraction.timeline),
+        budget=budget_evidence(text, extraction.budget), timeline=proven(text, extraction.timeline),
         decision_maker=proven(text, extraction.decision_maker),
         company=event.company or proven(text, extraction.company),
         location=event.location or proven(text, extraction.location),

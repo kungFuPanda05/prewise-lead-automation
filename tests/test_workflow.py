@@ -108,6 +108,13 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(parked["decision"]["score"], "Warm")
         self.assertEqual(len(parked["outbox"]), 1)
 
+    def test_tentative_budget_is_not_treated_as_confirmed_when_the_model_quotes_the_amount(self):
+        text = HOT.replace("Budget INR 2 lakh.", "Budget INR 2 lakh is tentative and not approved.")
+        receipt = self.flow.ingest(event("budget-tentative", text))
+        self.assertEqual(receipt["decision"]["score"], "Warm")
+        self.assertEqual(receipt["decision"]["signals"]["confirmed_budget"], 0)
+        self.assertEqual(receipt["route"], "clarification")
+
     def test_clarification_can_upgrade_to_hot_and_keep_confirmation_under_cap(self):
         warm = self.flow.ingest(event("warm", WARM))
         offer = self.flow.ingest(event("details", DETAILS))

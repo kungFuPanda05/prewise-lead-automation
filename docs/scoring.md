@@ -18,4 +18,4 @@ A services team should prioritize leads with a deliverable it can support, a cre
 
 Review overrides outrank priority. Below 0.70, the lead goes to sales. Sensitivity and injection indicators stop outbound automation even for a Hot lead. An opted-out identity stays suppressed. A missing private destination routes interested leads to sales. An exhausted model call yields a 0.25-confidence fallback or a review of the existing record.
 
-Quoted budgets preserve uncertainty. Timing uses the upper end of a stated range and recognizes ISO dates and relative deadlines such as “in 2 weeks.” The confidence values are heuristic thresholds for the sandbox. Their calibration requires measured human outcomes.
+Quoted budgets retain nearby uncertainty language even when the model extracts only an amount. Timing uses the upper end of a stated range and recognizes ISO dates and relative deadlines such as “in 2 weeks.” The confidence values are heuristic thresholds for the sandbox. Their calibration requires measured human outcomes.
