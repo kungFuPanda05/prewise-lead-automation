@@ -57,7 +57,7 @@ The API binds to loopback and is intended for synthetic data. The simulator uses
 
 - [Workflow diagram](docs/workflow.md) and [scoring rubric](docs/scoring.md)
 - [Versioned prompt pack and schemas](src/leadflow/prompts/README.md)
-- [Synthetic dataset](eval/leads.jsonl), [evaluation harness](eval/run.py) and [evaluation report](docs/evaluation.md)
+- [Synthetic dataset](eval/leads.jsonl), [evaluation harness](eval/run.py) and [evaluation report](docs/evaluation.md) with [measured results](eval/results.json)
 - [Mini PRD](docs/prd.md) and [reflection](docs/reflection.md)
 
 ```bash

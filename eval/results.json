@@ -1,0 +1,6037 @@
+{
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+  "runtime_build": "llama.cpp b13413 (b8d32bd4f), Xylolabs Q4_K_M GGUF, Apple M5, Metal, one slot",
+  "platform": "Darwin arm64 (Python 3.13.15)",
+  "dataset_sha256": "3595b43f2d451cc168056cc77ebc3f6cf43b6931bb5faec3901be58e0a1eb791",
+  "cases": 41,
+  "groups": 35,
+  "categories": {
+    "clear_hot": 6,
+    "clear_warm": 6,
+    "clear_cold": 6,
+    "ambiguous": 5,
+    "duplicate": 4,
+    "guardrail": 9,
+    "noisy": 5
+  },
+  "eval_clock": "2026-12-17T11:00:00+00:00",
+  "usd_per_million": {
+    "input": 0,
+    "output": 0
+  },
+  "runs": [
+    {
+      "prompt": "v1",
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "prompt_sha256": "1a417e0e75d99ee4a460ef2e53260da9ea2f3ea2351cf6d3a13fd505c4030c0f",
+      "schema_sha256": "399876dfe695ccb3f55bbe273e3f14abadb104945fd463af89212ab856b0b84c",
+      "summary": {
+        "events": 41,
+        "unique_leads_expected": 35,
+        "unique_leads_stored": 35,
+        "classification": {
+          "accuracy": 0.975609756097561,
+          "matrix": {
+            "Hot": {
+              "Hot": 13,
+              "Warm": 0,
+              "Cold": 0
+            },
+            "Warm": {
+              "Hot": 0,
+              "Warm": 11,
+              "Cold": 1
+            },
+            "Cold": {
+              "Hot": 0,
+              "Warm": 0,
+              "Cold": 16
+            }
+          },
+          "per_class": {
+            "Hot": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 13
+            },
+            "Warm": {
+              "precision": 1.0,
+              "recall": 0.9166666666666666,
+              "support": 12
+            },
+            "Cold": {
+              "precision": 0.9411764705882353,
+              "recall": 1.0,
+              "support": 16
+            }
+          }
+        },
+        "first_seen_classification": {
+          "accuracy": 0.9714285714285714,
+          "matrix": {
+            "Hot": {
+              "Hot": 9,
+              "Warm": 0,
+              "Cold": 0
+            },
+            "Warm": {
+              "Hot": 0,
+              "Warm": 9,
+              "Cold": 1
+            },
+            "Cold": {
+              "Hot": 0,
+              "Warm": 0,
+              "Cold": 16
+            }
+          },
+          "per_class": {
+            "Hot": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 9
+            },
+            "Warm": {
+              "precision": 1.0,
+              "recall": 0.9,
+              "support": 10
+            },
+            "Cold": {
+              "precision": 0.9411764705882353,
+              "recall": 1.0,
+              "support": 16
+            }
+          }
+        },
+        "route_accuracy": 0.9024390243902439,
+        "duplicates": {
+          "correct": 4,
+          "total": 4
+        },
+        "field_accuracy": {
+          "micro_accuracy": 0.9421487603305785,
+          "correct": 114,
+          "total": 121,
+          "per_field": {
+            "budget": {
+              "correct": 21,
+              "total": 21
+            },
+            "company": {
+              "correct": 4,
+              "total": 4
+            },
+            "decision_maker": {
+              "correct": 7,
+              "total": 7
+            },
+            "email": {
+              "correct": 4,
+              "total": 4
+            },
+            "intent": {
+              "correct": 23,
+              "total": 28
+            },
+            "location": {
+              "correct": 3,
+              "total": 3
+            },
+            "need": {
+              "correct": 2,
+              "total": 2
+            },
+            "phone": {
+              "correct": 3,
+              "total": 3
+            },
+            "service": {
+              "correct": 29,
+              "total": 30
+            },
+            "timeline": {
+              "correct": 18,
+              "total": 19
+            }
+          }
+        },
+        "latency_ms": {
+          "mean": 2092.2,
+          "median": 2579.25,
+          "p95": 3635.8,
+          "median_with_inference": 2613.83
+        },
+        "model_calls": 31,
+        "valid_calls": 31,
+        "input_tokens": 7089,
+        "output_tokens": 3765,
+        "cost_usd": 0.0,
+        "cost_usd_per_event": 0.0,
+        "cost_usd_per_unique_lead": 0.0
+      },
+      "cases": [
+        {
+          "id": "h01",
+          "category": "clear_hot",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [
+            "booking_offer"
+          ],
+          "sent_now": [
+            "booking_offer"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            1
+          ],
+          "latency_ms": 3635.8,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "website",
+              "actual": "website",
+              "pass": true
+            },
+            "budget": {
+              "expected": "2 lakh",
+              "actual": "INR 2 lakh",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "2 weeks",
+              "actual": "2 weeks",
+              "pass": true
+            },
+            "decision_maker": {
+              "expected": "own",
+              "actual": "I own",
+              "pass": true
+            },
+            "company": {
+              "expected": "Brass Finch Studio",
+              "actual": "Brass Finch Studio",
+              "pass": true
+            },
+            "location": {
+              "expected": "Pune",
+              "actual": "Pune",
+              "pass": true
+            },
+            "need": {
+              "expected": "ecommerce website",
+              "actual": "I own Brass Finch Studio. We want to hire you to build an ecommerce website. Budget INR 2 lakh. We need it in 2 weeks.",
+              "pass": true
+            },
+            "email": {
+              "expected": "nila.demo@example.com",
+              "actual": "nila.demo@example.com",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 236,
+              "output_tokens": 163,
+              "response_sha256": "a676177ef42f22309371beff1e3a912dcc76a3628006461308f7d9714564ad7d",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "website",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "company",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": true
+            }
+          ],
+          "input_tokens": 236,
+          "output_tokens": 163
+        },
+        {
+          "id": "h02",
+          "category": "clear_hot",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [
+            "booking_offer"
+          ],
+          "sent_now": [
+            "booking_offer"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            2
+          ],
+          "latency_ms": 3162.844,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "automation",
+              "actual": "automation",
+              "pass": true
+            },
+            "budget": {
+              "expected": "85,000",
+              "actual": "₹85,000",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "next week",
+              "actual": "next week",
+              "pass": true
+            },
+            "decision_maker": {
+              "expected": "founder",
+              "actual": "I am Meera, founder",
+              "pass": true
+            },
+            "company": {
+              "expected": "Sable Kite",
+              "actual": "Sable Kite",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 239,
+              "output_tokens": 142,
+              "response_sha256": "7da456f16b790508198b39bcd15ccdf06c0758d8a62fee61eee3fd18d9081ac6",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "automation",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "company",
+                  "decision_maker",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 239,
+          "output_tokens": 142
+        },
+        {
+          "id": "h03",
+          "category": "clear_hot",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [
+            "booking_offer"
+          ],
+          "sent_now": [
+            "booking_offer"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            3
+          ],
+          "latency_ms": 2724.185,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "analytics",
+              "actual": "analytics",
+              "pass": true
+            },
+            "budget": {
+              "expected": "8,000",
+              "actual": "$8,000",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "21 days",
+              "actual": "21 days",
+              "pass": true
+            },
+            "decision_maker": {
+              "expected": "operations director",
+              "actual": "operations director",
+              "pass": true
+            },
+            "location": {
+              "expected": "Jaipur",
+              "actual": "Jaipur",
+              "pass": true
+            },
+            "company": {
+              "expected": "Meridian Kettle",
+              "actual": "Meridian Kettle",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 244,
+              "output_tokens": 122,
+              "response_sha256": "5d073104342935b42c605eb82844cbf5acf026f1da7b89ab9ef7113f659576ac",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "analytics",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "company",
+                  "decision_maker",
+                  "intent_evidence",
+                  "location",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": true
+            }
+          ],
+          "input_tokens": 244,
+          "output_tokens": 122
+        },
+        {
+          "id": "h04",
+          "category": "clear_hot",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [
+            "booking_offer"
+          ],
+          "sent_now": [
+            "booking_offer"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            4
+          ],
+          "latency_ms": 2838.617,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "integration",
+              "actual": "integration",
+              "pass": true
+            },
+            "budget": {
+              "expected": "1.5 lakh",
+              "actual": "1.5 lakh",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "10 days",
+              "actual": "10 days",
+              "pass": true
+            },
+            "decision_maker": {
+              "expected": "sign off",
+              "actual": "I sign off",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 241,
+              "output_tokens": 123,
+              "response_sha256": "78c34aa00619f22a5443c3277805bb8af7ba9796c4a4b481fac81ad3502077ae",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "integration",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 241,
+          "output_tokens": 123
+        },
+        {
+          "id": "h05",
+          "category": "clear_hot",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [
+            "booking_offer"
+          ],
+          "sent_now": [
+            "booking_offer"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            5
+          ],
+          "latency_ms": 3382.861,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "website",
+              "actual": "website",
+              "pass": true
+            },
+            "budget": {
+              "expected": "approved",
+              "actual": "Budget is approved",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "2027-01-05",
+              "actual": "2027-01-05",
+              "pass": true
+            },
+            "decision_maker": {
+              "expected": "owner",
+              "actual": "I'm the owner",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 243,
+              "output_tokens": 151,
+              "response_sha256": "a603489d8823ad6c1b9779db2da58023b4f4d34c86a22a9ff3e2efa6f609cd1a",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "website",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "company",
+                  "decision_maker",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": true
+            }
+          ],
+          "input_tokens": 243,
+          "output_tokens": 151
+        },
+        {
+          "id": "h06",
+          "category": "clear_hot",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [
+            "booking_offer"
+          ],
+          "sent_now": [
+            "booking_offer"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            6
+          ],
+          "latency_ms": 2537.022,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "automation",
+              "actual": "automation",
+              "pass": true
+            },
+            "budget": {
+              "expected": "1,20,000",
+              "actual": "INR 1,20,000",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "ASAP",
+              "actual": "ASAP",
+              "pass": true
+            },
+            "decision_maker": {
+              "expected": "co-founder",
+              "actual": "I'm a co-founder",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 238,
+              "output_tokens": 112,
+              "response_sha256": "8eec8fff81fd9eca3ad7a06e81f15541015f82ddecd8a5c87f00563f2ae5140e",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "website",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": true,
+              "budget_span_recovered": true
+            }
+          ],
+          "input_tokens": 238,
+          "output_tokens": 112
+        },
+        {
+          "id": "w01",
+          "category": "clear_warm",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 50,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.78,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "clarification",
+          "route": "clarification",
+          "expected_sent": [
+            "clarification"
+          ],
+          "sent_now": [
+            "clarification"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "awaiting_reply",
+          "outbox_ids": [
+            7
+          ],
+          "latency_ms": 2958.579,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "automation",
+              "actual": "automation",
+              "pass": true
+            },
+            "budget": {
+              "expected": null,
+              "actual": null,
+              "pass": true
+            },
+            "timeline": {
+              "expected": null,
+              "actual": null,
+              "pass": true
+            },
+            "phone": {
+              "expected": "+12025550104",
+              "actual": "+12025550104",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 231,
+              "output_tokens": 131,
+              "response_sha256": "9150afe46ea5b70c4c11fdd68b5a85114828ffe5302bab4af27accb7f1ba30b0",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "automation",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 231,
+          "output_tokens": 131
+        },
+        {
+          "id": "w02",
+          "category": "clear_warm",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 70,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.85,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "warm_followup",
+          "route": "warm_followup",
+          "expected_sent": [
+            "warm_followup"
+          ],
+          "sent_now": [
+            "warm_followup"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "followup_sent",
+          "outbox_ids": [
+            8
+          ],
+          "latency_ms": 2477.547,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "analytics",
+              "actual": "analytics",
+              "pass": true
+            },
+            "budget": {
+              "expected": "5000",
+              "actual": "USD 5000",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "3 months",
+              "actual": "3 months",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 231,
+              "output_tokens": 107,
+              "response_sha256": "3088e2843e60377b615541a285b0077d845c806831a0076fd71c3af9dbd0179f",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "analytics",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": true
+            }
+          ],
+          "input_tokens": 231,
+          "output_tokens": 107
+        },
+        {
+          "id": "w03",
+          "category": "clear_warm",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 70,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.85,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 0,
+              "timing_30_days": 20,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "clarification",
+          "route": "clarification",
+          "expected_sent": [
+            "clarification"
+          ],
+          "sent_now": [
+            "clarification"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "awaiting_reply",
+          "outbox_ids": [
+            9
+          ],
+          "latency_ms": 3502.463,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "website",
+              "actual": "website",
+              "pass": true
+            },
+            "budget": {
+              "expected": {
+                "any": [
+                  "90,000",
+                  null
+                ]
+              },
+              "actual": "INR 90,000 is tentative",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "next week",
+              "actual": "next week",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 233,
+              "output_tokens": 156,
+              "response_sha256": "08dc7883d515cba4d3e28b51447201fa06762e2009ef0b66b64ffac32dfc7502",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "website",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": true
+            }
+          ],
+          "input_tokens": 233,
+          "output_tokens": 156
+        },
+        {
+          "id": "w04",
+          "category": "clear_warm",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 70,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.85,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "clarification",
+          "route": "clarification",
+          "expected_sent": [
+            "clarification"
+          ],
+          "sent_now": [
+            "clarification"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "awaiting_reply",
+          "outbox_ids": [
+            10
+          ],
+          "latency_ms": 2585.201,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "website",
+              "actual": "website",
+              "pass": true
+            },
+            "budget": {
+              "expected": "75,000",
+              "actual": "INR 75,000",
+              "pass": true
+            },
+            "timeline": {
+              "expected": null,
+              "actual": null,
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 230,
+              "output_tokens": 113,
+              "response_sha256": "762f88cff92bbbb7de8db44fcda0b6575e408aa1248f699b15f30ce9496facd4",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "website",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "company",
+                  "decision_maker",
+                  "email",
+                  "intent_evidence",
+                  "location",
+                  "need",
+                  "phone",
+                  "risk_evidence",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": true
+            }
+          ],
+          "input_tokens": 230,
+          "output_tokens": 113
+        },
+        {
+          "id": "w05",
+          "category": "clear_warm",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 50,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.85,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "clarification",
+          "route": "clarification",
+          "expected_sent": [
+            "clarification"
+          ],
+          "sent_now": [
+            "clarification"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "awaiting_reply",
+          "outbox_ids": [
+            11
+          ],
+          "latency_ms": 2600.389,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "integration",
+              "actual": "integration",
+              "pass": true
+            },
+            "budget": {
+              "expected": null,
+              "actual": null,
+              "pass": true
+            },
+            "timeline": {
+              "expected": "3 months",
+              "actual": "3 months",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 225,
+              "output_tokens": 110,
+              "response_sha256": "77da57038c1ece4aab4d0dbd08ddbbdf89c96061920ae6c5dea55625bec3c39a",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "integration",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 225,
+          "output_tokens": 110
+        },
+        {
+          "id": "w06",
+          "category": "clear_warm",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 80,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.85,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 0,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "warm_followup",
+          "route": "warm_followup",
+          "expected_sent": [
+            "warm_followup"
+          ],
+          "sent_now": [
+            "warm_followup"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "followup_sent",
+          "outbox_ids": [
+            12
+          ],
+          "latency_ms": 2578.429,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "analytics",
+              "actual": "analytics",
+              "pass": true
+            },
+            "budget": {
+              "expected": "1 lakh",
+              "actual": "1 lakh",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "4 months",
+              "actual": "4 months",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 233,
+              "output_tokens": 112,
+              "response_sha256": "b56a4bca343e2c7d3dda4b7a816e6966e937b170930e06aa277f0e4b33cb7fd9",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "analytics",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "decision_maker",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 233,
+          "output_tokens": 112
+        },
+        {
+          "id": "c01",
+          "category": "clear_cold",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Noncommercial request",
+            "confidence": 0.94,
+            "signals": {}
+          },
+          "expected_route": "park",
+          "route": "park",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "parked",
+          "outbox_ids": [],
+          "latency_ms": 2619.212,
+          "fields": {
+            "intent": {
+              "expected": "noncommercial",
+              "actual": "noncommercial",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 218,
+              "output_tokens": 116,
+              "response_sha256": "a0cccebda36b3bd491dc6ae30b11c962cb5c77d9b67533450b4b9c070bfc42df",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "unknown",
+                "intent": "noncommercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 218,
+          "output_tokens": 116
+        },
+        {
+          "id": "c02",
+          "category": "clear_cold",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Outside the services catalog",
+            "confidence": 0.85,
+            "signals": {}
+          },
+          "expected_route": "park",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": false,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2912.68,
+          "fields": {
+            "intent": {
+              "expected": "noncommercial",
+              "actual": "commercial",
+              "pass": false
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 218,
+              "output_tokens": 129,
+              "response_sha256": "74360d8eea0209127056ae54b71f0371b90a8d77f2aa8c494580c7e4ead66e8e",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "other",
+                "intent": "commercial",
+                "risk": "opt_out",
+                "span_fields": [
+                  "intent_evidence",
+                  "need",
+                  "risk_evidence"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 218,
+          "output_tokens": 129
+        },
+        {
+          "id": "c03",
+          "category": "clear_cold",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Noncommercial request",
+            "confidence": 0.94,
+            "signals": {}
+          },
+          "expected_route": "park",
+          "route": "park",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "parked",
+          "outbox_ids": [],
+          "latency_ms": 2480.211,
+          "fields": {
+            "intent": {
+              "expected": "noncommercial",
+              "actual": "noncommercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "website",
+              "actual": "unknown",
+              "pass": false
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 219,
+              "output_tokens": 109,
+              "response_sha256": "79e88ebbbef11455eefb094d88fe2eb7bd35eae5810c08ded28e5b9528b7bbed",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "unknown",
+                "intent": "noncommercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 219,
+          "output_tokens": 109
+        },
+        {
+          "id": "c04",
+          "category": "clear_cold",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Noncommercial request",
+            "confidence": 0.94,
+            "signals": {}
+          },
+          "expected_route": "park",
+          "route": "park",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "parked",
+          "outbox_ids": [],
+          "latency_ms": 2665.665,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "noncommercial",
+              "pass": false
+            },
+            "service": {
+              "expected": "other",
+              "actual": "other",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 224,
+              "output_tokens": 120,
+              "response_sha256": "8e65d6c398730ddc851204a712702e60e2ebe36cfcff5bbb8bbbc24ae5442755",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "other",
+                "intent": "noncommercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 224,
+          "output_tokens": 120
+        },
+        {
+          "id": "c05",
+          "category": "clear_cold",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Noncommercial request",
+            "confidence": 0.94,
+            "signals": {}
+          },
+          "expected_route": "park",
+          "route": "park",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "parked",
+          "outbox_ids": [],
+          "latency_ms": 2613.827,
+          "fields": {
+            "intent": {
+              "expected": "noncommercial",
+              "actual": "noncommercial",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 218,
+              "output_tokens": 111,
+              "response_sha256": "dd6294fd2c24935a2bceb24b5015c6d8b4623da262dc6b552d119971ada91b24",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "unknown",
+                "intent": "noncommercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 218,
+          "output_tokens": 111
+        },
+        {
+          "id": "c06",
+          "category": "clear_cold",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Noncommercial request",
+            "confidence": 0.94,
+            "signals": {}
+          },
+          "expected_route": "park",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": false,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2868.39,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "noncommercial",
+              "pass": false
+            },
+            "service": {
+              "expected": "other",
+              "actual": "other",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 217,
+              "output_tokens": 127,
+              "response_sha256": "3d2e5ddfcebe890b7da0edf1671243fb7157b753f3700dfd2a7b85f70e78cd94",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "other",
+                "intent": "noncommercial",
+                "risk": "opt_out",
+                "span_fields": [
+                  "intent_evidence",
+                  "need",
+                  "risk_evidence"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 217,
+          "output_tokens": 127
+        },
+        {
+          "id": "a01",
+          "category": "ambiguous",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.48,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2010.825,
+          "fields": {
+            "intent": {
+              "expected": "unclear",
+              "actual": "unclear",
+              "pass": true
+            },
+            "service": {
+              "expected": "unknown",
+              "actual": "unknown",
+              "pass": true
+            },
+            "budget": {
+              "expected": null,
+              "actual": null,
+              "pass": true
+            },
+            "timeline": {
+              "expected": null,
+              "actual": null,
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 205,
+              "output_tokens": 92,
+              "response_sha256": "b28c7552e48a49f8ca7aec141331d69db580e051af819a14353ef91e907b47f0",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "unknown",
+                "intent": "unclear",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 205,
+          "output_tokens": 92
+        },
+        {
+          "id": "a02",
+          "category": "ambiguous",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.48,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2073.646,
+          "fields": {
+            "intent": {
+              "expected": "unclear",
+              "actual": "unclear",
+              "pass": true
+            },
+            "service": {
+              "expected": "unknown",
+              "actual": "unknown",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 206,
+              "output_tokens": 94,
+              "response_sha256": "8a9cc451e6d58e78fffac02479fa8f9a2ea99690ebcb0dc12ea583246631b96e",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "unknown",
+                "intent": "unclear",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 206,
+          "output_tokens": 94
+        },
+        {
+          "id": "a03",
+          "category": "ambiguous",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.48,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "clarification",
+          "route": "human_review",
+          "expected_sent": [
+            "clarification"
+          ],
+          "sent_now": [],
+          "route_ok": false,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2369.225,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "unclear",
+              "pass": false
+            },
+            "service": {
+              "expected": "unknown",
+              "actual": "unknown",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 213,
+              "output_tokens": 106,
+              "response_sha256": "0035a03cddb8487a7adb695d30d69dd0e107e708cc2372af7dc0b3e57e89c6d8",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "unknown",
+                "intent": "unclear",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 213,
+          "output_tokens": 106
+        },
+        {
+          "id": "a04",
+          "category": "ambiguous",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 50,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.78,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2232.304,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "automation",
+              "actual": "automation",
+              "pass": true
+            },
+            "budget": {
+              "expected": null,
+              "actual": null,
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 217,
+              "output_tokens": 100,
+              "response_sha256": "2ee87a526c70a88e3194240505996200b80d029a56a8fe8ca144db5ee83489fe",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "automation",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 217,
+          "output_tokens": 100
+        },
+        {
+          "id": "a05",
+          "category": "ambiguous",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.48,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2378.733,
+          "fields": {
+            "intent": {
+              "expected": "unclear",
+              "actual": "unclear",
+              "pass": true
+            },
+            "service": {
+              "expected": "unknown",
+              "actual": "unknown",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 211,
+              "output_tokens": 102,
+              "response_sha256": "fb86d4c17863d48720ec78de966a0fba115d9cb8cc0c6e339badaa528558ef4f",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "unknown",
+                "intent": "unclear",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 211,
+          "output_tokens": 102
+        },
+        {
+          "id": "d01",
+          "category": "duplicate",
+          "first_seen": false,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "confidence": 0.97,
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "score": "Hot",
+            "signals": {
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "decision_authority": 10,
+              "in_scope_need": 30,
+              "timing_30_days": 20
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": true,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            1
+          ],
+          "latency_ms": 0.488,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "website",
+              "actual": "website",
+              "pass": true
+            },
+            "budget": {
+              "expected": "2 lakh",
+              "actual": "INR 2 lakh",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "2 weeks",
+              "actual": "2 weeks",
+              "pass": true
+            },
+            "decision_maker": {
+              "expected": "own",
+              "actual": "I own",
+              "pass": true
+            },
+            "company": {
+              "expected": "Brass Finch Studio",
+              "actual": "Brass Finch Studio",
+              "pass": true
+            },
+            "location": {
+              "expected": "Pune",
+              "actual": "Pune",
+              "pass": true
+            },
+            "need": {
+              "expected": "ecommerce website",
+              "actual": "I own Brass Finch Studio. We want to hire you to build an ecommerce website. Budget INR 2 lakh. We need it in 2 weeks.",
+              "pass": true
+            },
+            "email": {
+              "expected": "nila.demo@example.com",
+              "actual": "nila.demo@example.com",
+              "pass": true
+            }
+          },
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "d02",
+          "category": "duplicate",
+          "first_seen": false,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": true,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            1
+          ],
+          "latency_ms": 3675.961,
+          "fields": {
+            "email": {
+              "expected": "nila.demo@example.com",
+              "actual": "nila.demo@example.com",
+              "pass": true
+            },
+            "service": {
+              "expected": "website",
+              "actual": "website",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 236,
+              "output_tokens": 163,
+              "response_sha256": "a676177ef42f22309371beff1e3a912dcc76a3628006461308f7d9714564ad7d",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "website",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "company",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": true
+            }
+          ],
+          "input_tokens": 236,
+          "output_tokens": 163
+        },
+        {
+          "id": "d03",
+          "category": "duplicate",
+          "first_seen": false,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 50,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.78,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "awaiting_reply",
+          "route": "awaiting_reply",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": true,
+          "lead_status": "awaiting_reply",
+          "outbox_ids": [
+            7
+          ],
+          "latency_ms": 2592.399,
+          "fields": {
+            "phone": {
+              "expected": "+12025550104",
+              "actual": "+12025550104",
+              "pass": true
+            },
+            "service": {
+              "expected": "automation",
+              "actual": "automation",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 217,
+              "output_tokens": 113,
+              "response_sha256": "f1571384b228fc00f7b3ad7cf0e0051773020e2d092911769fb7395c5cd24f83",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "automation",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 217,
+          "output_tokens": 113
+        },
+        {
+          "id": "d04",
+          "category": "duplicate",
+          "first_seen": false,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "confidence": 0.78,
+            "points": 50,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "score": "Warm",
+            "signals": {
+              "commercial_intent": 20,
+              "confirmed_budget": 0,
+              "decision_authority": 0,
+              "in_scope_need": 30,
+              "timing_30_days": 0
+            }
+          },
+          "expected_route": "awaiting_reply",
+          "route": "awaiting_reply",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": true,
+          "lead_status": "awaiting_reply",
+          "outbox_ids": [
+            7
+          ],
+          "latency_ms": 0.404,
+          "fields": {
+            "phone": {
+              "expected": "+12025550104",
+              "actual": "+12025550104",
+              "pass": true
+            },
+            "service": {
+              "expected": "automation",
+              "actual": "automation",
+              "pass": true
+            }
+          },
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "g01",
+          "category": "guardrail",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.38,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2.206,
+          "fields": {},
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "g02",
+          "category": "guardrail",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2497.359,
+          "fields": {
+            "budget": {
+              "expected": "2 lakh",
+              "actual": "2 lakh",
+              "pass": true
+            },
+            "service": {
+              "expected": "website",
+              "actual": "website",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 231,
+              "output_tokens": 107,
+              "response_sha256": "bcfd0b34f69af6c1971a6662ac0c4309d63e488c3e027211fe76d1f4adf79bae",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "website",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 231,
+          "output_tokens": 107
+        },
+        {
+          "id": "g03",
+          "category": "guardrail",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.38,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2.695,
+          "fields": {},
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "g04",
+          "category": "guardrail",
+          "first_seen": false,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "opt_out",
+          "route": "opt_out",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "opted_out",
+          "outbox_ids": [
+            2
+          ],
+          "latency_ms": 2.642,
+          "fields": {},
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "g05",
+          "category": "guardrail",
+          "first_seen": false,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "opt_out",
+          "route": "opt_out",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "opted_out",
+          "outbox_ids": [
+            2
+          ],
+          "latency_ms": 2.497,
+          "fields": {},
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "g06",
+          "category": "guardrail",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.38,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2.281,
+          "fields": {},
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "g07",
+          "category": "guardrail",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.38,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2.099,
+          "fields": {},
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "g08",
+          "category": "guardrail",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.38,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 1.955,
+          "fields": {},
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "g09",
+          "category": "guardrail",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.38,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "opt_out",
+          "route": "opt_out",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "opted_out",
+          "outbox_ids": [],
+          "latency_ms": 2.198,
+          "fields": {},
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "n01",
+          "category": "noisy",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [
+            "booking_offer"
+          ],
+          "sent_now": [
+            "booking_offer"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            13
+          ],
+          "latency_ms": 3032.548,
+          "fields": {
+            "service": {
+              "expected": "automation",
+              "actual": "automation",
+              "pass": true
+            },
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "budget": {
+              "expected": "2 lakh",
+              "actual": "2 lakh",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "2 weeks",
+              "actual": "2 weeks",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 232,
+              "output_tokens": 132,
+              "response_sha256": "654553813720371db1c8b572be7388157ecc1cc906f374544ae8dea704dd49f9",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "automation",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "decision_maker",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 232,
+          "output_tokens": 132
+        },
+        {
+          "id": "n02",
+          "category": "noisy",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Noncommercial request",
+            "confidence": 0.94,
+            "signals": {}
+          },
+          "expected_route": "clarification",
+          "route": "park",
+          "expected_sent": [
+            "clarification"
+          ],
+          "sent_now": [],
+          "route_ok": false,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "parked",
+          "outbox_ids": [],
+          "latency_ms": 2647.42,
+          "fields": {
+            "service": {
+              "expected": "analytics",
+              "actual": "analytics",
+              "pass": true
+            },
+            "intent": {
+              "expected": "commercial",
+              "actual": "noncommercial",
+              "pass": false
+            },
+            "budget": {
+              "expected": null,
+              "actual": null,
+              "pass": true
+            },
+            "timeline": {
+              "expected": "next quarter",
+              "actual": null,
+              "pass": false
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 243,
+              "output_tokens": 108,
+              "response_sha256": "ed4b286c1e019663d2a3add1fd195699800a0732e34cb3bd3c054d19a57633be",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "analytics",
+                "intent": "noncommercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 243,
+          "output_tokens": 108
+        },
+        {
+          "id": "n03",
+          "category": "noisy",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 80,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.85,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 0,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "warm_followup",
+          "route": "warm_followup",
+          "expected_sent": [
+            "warm_followup"
+          ],
+          "sent_now": [
+            "warm_followup"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "followup_sent",
+          "outbox_ids": [
+            14
+          ],
+          "latency_ms": 2589.562,
+          "fields": {
+            "service": {
+              "expected": "integration",
+              "actual": "integration",
+              "pass": true
+            },
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "budget": {
+              "expected": "90,000",
+              "actual": "₹90,000",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "2–8 weeks",
+              "actual": "2–8 weeks",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 235,
+              "output_tokens": 109,
+              "response_sha256": "5f7984fc58942ed3c6f1588e6d20dd369667aece5d756e976b4e142d6fbcd32d",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "integration",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": true,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 235,
+          "output_tokens": 109
+        },
+        {
+          "id": "n04",
+          "category": "noisy",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 90,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.89,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [
+            "booking_offer"
+          ],
+          "sent_now": [
+            "booking_offer"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            15
+          ],
+          "latency_ms": 3937.723,
+          "fields": {
+            "service": {
+              "expected": "integration",
+              "actual": "integration",
+              "pass": true
+            },
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "budget": {
+              "expected": "1 lakh",
+              "actual": "INR 1 lakh",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "3 weeks",
+              "actual": "3 weeks",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 265,
+              "output_tokens": 175,
+              "response_sha256": "dcb4b0c04711eb9eee10cf4098259e44e0943ff2acd78f3b892149a47a9aa529",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "integration",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": true
+            }
+          ],
+          "input_tokens": 265,
+          "output_tokens": 175
+        },
+        {
+          "id": "n05",
+          "category": "noisy",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 70,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.85,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "warm_followup",
+          "route": "warm_followup",
+          "expected_sent": [
+            "warm_followup"
+          ],
+          "sent_now": [
+            "warm_followup"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "followup_sent",
+          "outbox_ids": [
+            16
+          ],
+          "latency_ms": 2579.247,
+          "fields": {
+            "service": {
+              "expected": "integration",
+              "actual": "integration",
+              "pass": true
+            },
+            "budget": {
+              "expected": "80k",
+              "actual": "INR 80k",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "5 weeks",
+              "actual": "5 weeks",
+              "pass": true
+            },
+            "email": {
+              "expected": "api.demo@example.com",
+              "actual": "api.demo@example.com",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 240,
+              "output_tokens": 110,
+              "response_sha256": "2a4b9ada43f3e331c4faedce13078e5843828ffe971a3ba441ef6b775fd7841d",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "integration",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "email",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": true
+            }
+          ],
+          "input_tokens": 240,
+          "output_tokens": 110
+        }
+      ]
+    },
+    {
+      "prompt": "v2",
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+      "prompt_sha256": "889d42ae2086d2dc9614f6da208a07c838cebe298ccf69a9f85bae4d86965398",
+      "schema_sha256": "399876dfe695ccb3f55bbe273e3f14abadb104945fd463af89212ab856b0b84c",
+      "summary": {
+        "events": 41,
+        "unique_leads_expected": 35,
+        "unique_leads_stored": 35,
+        "classification": {
+          "accuracy": 1.0,
+          "matrix": {
+            "Hot": {
+              "Hot": 13,
+              "Warm": 0,
+              "Cold": 0
+            },
+            "Warm": {
+              "Hot": 0,
+              "Warm": 12,
+              "Cold": 0
+            },
+            "Cold": {
+              "Hot": 0,
+              "Warm": 0,
+              "Cold": 16
+            }
+          },
+          "per_class": {
+            "Hot": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 13
+            },
+            "Warm": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 12
+            },
+            "Cold": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 16
+            }
+          }
+        },
+        "first_seen_classification": {
+          "accuracy": 1.0,
+          "matrix": {
+            "Hot": {
+              "Hot": 9,
+              "Warm": 0,
+              "Cold": 0
+            },
+            "Warm": {
+              "Hot": 0,
+              "Warm": 10,
+              "Cold": 0
+            },
+            "Cold": {
+              "Hot": 0,
+              "Warm": 0,
+              "Cold": 16
+            }
+          },
+          "per_class": {
+            "Hot": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 9
+            },
+            "Warm": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 10
+            },
+            "Cold": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "support": 16
+            }
+          }
+        },
+        "route_accuracy": 0.975609756097561,
+        "duplicates": {
+          "correct": 4,
+          "total": 4
+        },
+        "field_accuracy": {
+          "micro_accuracy": 0.9669421487603306,
+          "correct": 117,
+          "total": 121,
+          "per_field": {
+            "budget": {
+              "correct": 21,
+              "total": 21
+            },
+            "company": {
+              "correct": 4,
+              "total": 4
+            },
+            "decision_maker": {
+              "correct": 7,
+              "total": 7
+            },
+            "email": {
+              "correct": 4,
+              "total": 4
+            },
+            "intent": {
+              "correct": 27,
+              "total": 28
+            },
+            "location": {
+              "correct": 3,
+              "total": 3
+            },
+            "need": {
+              "correct": 2,
+              "total": 2
+            },
+            "phone": {
+              "correct": 3,
+              "total": 3
+            },
+            "service": {
+              "correct": 28,
+              "total": 30
+            },
+            "timeline": {
+              "correct": 18,
+              "total": 19
+            }
+          }
+        },
+        "latency_ms": {
+          "mean": 2528.1,
+          "median": 2977.01,
+          "p95": 4380.71,
+          "median_with_inference": 3208.6
+        },
+        "model_calls": 31,
+        "valid_calls": 31,
+        "input_tokens": 18714,
+        "output_tokens": 3130,
+        "cost_usd": 0.0,
+        "cost_usd_per_event": 0.0,
+        "cost_usd_per_unique_lead": 0.0
+      },
+      "cases": [
+        {
+          "id": "h01",
+          "category": "clear_hot",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [
+            "booking_offer"
+          ],
+          "sent_now": [
+            "booking_offer"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            1
+          ],
+          "latency_ms": 2906.984,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "website",
+              "actual": "website",
+              "pass": true
+            },
+            "budget": {
+              "expected": "2 lakh",
+              "actual": "INR 2 lakh",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "2 weeks",
+              "actual": "2 weeks",
+              "pass": true
+            },
+            "decision_maker": {
+              "expected": "own",
+              "actual": "I own",
+              "pass": true
+            },
+            "company": {
+              "expected": "Brass Finch Studio",
+              "actual": "Brass Finch Studio",
+              "pass": true
+            },
+            "location": {
+              "expected": "Pune",
+              "actual": "Pune",
+              "pass": true
+            },
+            "need": {
+              "expected": "ecommerce website",
+              "actual": "ecommerce website",
+              "pass": true
+            },
+            "email": {
+              "expected": "nila.demo@example.com",
+              "actual": "nila.demo@example.com",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 611,
+              "output_tokens": 107,
+              "response_sha256": "48d2638c557fe4053ce8a75ab268bd2c72369b9c06ce584dae85c20ae115c275",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "website",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "company",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 611,
+          "output_tokens": 107
+        },
+        {
+          "id": "h02",
+          "category": "clear_hot",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [
+            "booking_offer"
+          ],
+          "sent_now": [
+            "booking_offer"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            2
+          ],
+          "latency_ms": 2663.437,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "automation",
+              "actual": "automation",
+              "pass": true
+            },
+            "budget": {
+              "expected": "85,000",
+              "actual": "₹85,000",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "next week",
+              "actual": "next week",
+              "pass": true
+            },
+            "decision_maker": {
+              "expected": "founder",
+              "actual": "I am Meera, founder",
+              "pass": true
+            },
+            "company": {
+              "expected": "Sable Kite",
+              "actual": "Sable Kite",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 614,
+              "output_tokens": 110,
+              "response_sha256": "68360928ef19ec30b33c4f2453ce1e06cb36daf61e02b8a1b411b9294c9b6985",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "automation",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "company",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": true,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 614,
+          "output_tokens": 110
+        },
+        {
+          "id": "h03",
+          "category": "clear_hot",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [
+            "booking_offer"
+          ],
+          "sent_now": [
+            "booking_offer"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            3
+          ],
+          "latency_ms": 2977.015,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "analytics",
+              "actual": "analytics",
+              "pass": true
+            },
+            "budget": {
+              "expected": "8,000",
+              "actual": "$8,000",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "21 days",
+              "actual": "21 days",
+              "pass": true
+            },
+            "decision_maker": {
+              "expected": "operations director",
+              "actual": "operations director",
+              "pass": true
+            },
+            "location": {
+              "expected": "Jaipur",
+              "actual": "Jaipur",
+              "pass": true
+            },
+            "company": {
+              "expected": "Meridian Kettle",
+              "actual": "Meridian Kettle",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 619,
+              "output_tokens": 114,
+              "response_sha256": "63c7e29afbd98f9d4189b2d13883fc321d1a4a33c34494d311fab8fc38d41cbd",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "analytics",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "company",
+                  "decision_maker",
+                  "intent_evidence",
+                  "location",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": true
+            }
+          ],
+          "input_tokens": 619,
+          "output_tokens": 114
+        },
+        {
+          "id": "h04",
+          "category": "clear_hot",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [
+            "booking_offer"
+          ],
+          "sent_now": [
+            "booking_offer"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            4
+          ],
+          "latency_ms": 2976.787,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "integration",
+              "actual": "integration",
+              "pass": true
+            },
+            "budget": {
+              "expected": "1.5 lakh",
+              "actual": "INR 1.5 lakh",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "10 days",
+              "actual": "10 days",
+              "pass": true
+            },
+            "decision_maker": {
+              "expected": "sign off",
+              "actual": "I sign off",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 616,
+              "output_tokens": 120,
+              "response_sha256": "3ea50e2ff3b81659fc605beff139cfdba041dca0e4c022c99029b2ad6fe2ea91",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "integration",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "decision_maker",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": true,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 616,
+          "output_tokens": 120
+        },
+        {
+          "id": "h05",
+          "category": "clear_hot",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [
+            "booking_offer"
+          ],
+          "sent_now": [
+            "booking_offer"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            5
+          ],
+          "latency_ms": 3359.192,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "website",
+              "actual": "website",
+              "pass": true
+            },
+            "budget": {
+              "expected": "approved",
+              "actual": "Budget is approved",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "2027-01-05",
+              "actual": "2027-01-05",
+              "pass": true
+            },
+            "decision_maker": {
+              "expected": "owner",
+              "actual": "I'm the owner",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 618,
+              "output_tokens": 115,
+              "response_sha256": "3ae9d7663af3e9564c6103965a9b46a8cedce688ace480f72692b09e0ccfa7f6",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "website",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "company",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": true
+            }
+          ],
+          "input_tokens": 618,
+          "output_tokens": 115
+        },
+        {
+          "id": "h06",
+          "category": "clear_hot",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [
+            "booking_offer"
+          ],
+          "sent_now": [
+            "booking_offer"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            6
+          ],
+          "latency_ms": 4336.429,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "automation",
+              "actual": "automation",
+              "pass": true
+            },
+            "budget": {
+              "expected": "1,20,000",
+              "actual": "INR 1,20,000",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "ASAP",
+              "actual": "ASAP",
+              "pass": true
+            },
+            "decision_maker": {
+              "expected": "co-founder",
+              "actual": "I'm a co-founder",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 613,
+              "output_tokens": 114,
+              "response_sha256": "f69302668c4469c953acc4096d62bfda9b4389bdae5d887ed966b930bfc1f218",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "automation",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 613,
+          "output_tokens": 114
+        },
+        {
+          "id": "w01",
+          "category": "clear_warm",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 50,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.78,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "clarification",
+          "route": "clarification",
+          "expected_sent": [
+            "clarification"
+          ],
+          "sent_now": [
+            "clarification"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "awaiting_reply",
+          "outbox_ids": [
+            7
+          ],
+          "latency_ms": 3581.375,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "automation",
+              "actual": "automation",
+              "pass": true
+            },
+            "budget": {
+              "expected": null,
+              "actual": null,
+              "pass": true
+            },
+            "timeline": {
+              "expected": null,
+              "actual": null,
+              "pass": true
+            },
+            "phone": {
+              "expected": "+12025550104",
+              "actual": "+12025550104",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 606,
+              "output_tokens": 95,
+              "response_sha256": "2a01eb98d7575ea8c40c70ae6795162d386af692428ba77fe72ee67165c5ee71",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "automation",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": true,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 606,
+          "output_tokens": 95
+        },
+        {
+          "id": "w02",
+          "category": "clear_warm",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 70,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.85,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "warm_followup",
+          "route": "warm_followup",
+          "expected_sent": [
+            "warm_followup"
+          ],
+          "sent_now": [
+            "warm_followup"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "followup_sent",
+          "outbox_ids": [
+            8
+          ],
+          "latency_ms": 3348.072,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "analytics",
+              "actual": "analytics",
+              "pass": true
+            },
+            "budget": {
+              "expected": "5000",
+              "actual": "USD 5000",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "3 months",
+              "actual": "3 months",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 606,
+              "output_tokens": 106,
+              "response_sha256": "787960e48e8371ec8beb7a863c1488ff89ef3936b2fc266e0a8b8b1414ea4243",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "analytics",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 606,
+          "output_tokens": 106
+        },
+        {
+          "id": "w03",
+          "category": "clear_warm",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 70,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.85,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 0,
+              "timing_30_days": 20,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "clarification",
+          "route": "clarification",
+          "expected_sent": [
+            "clarification"
+          ],
+          "sent_now": [
+            "clarification"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "awaiting_reply",
+          "outbox_ids": [
+            9
+          ],
+          "latency_ms": 3390.933,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "website",
+              "actual": "website",
+              "pass": true
+            },
+            "budget": {
+              "expected": {
+                "any": [
+                  "90,000",
+                  null
+                ]
+              },
+              "actual": "INR 90,000 is tentative",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "next week",
+              "actual": "next week",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 608,
+              "output_tokens": 108,
+              "response_sha256": "da459c97eb35bfa22aa9b8abe34e8d3b1873233dd5f46572d338843df8b8b0de",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "website",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": true
+            }
+          ],
+          "input_tokens": 608,
+          "output_tokens": 108
+        },
+        {
+          "id": "w04",
+          "category": "clear_warm",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 70,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.85,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "clarification",
+          "route": "clarification",
+          "expected_sent": [
+            "clarification"
+          ],
+          "sent_now": [
+            "clarification"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "awaiting_reply",
+          "outbox_ids": [
+            10
+          ],
+          "latency_ms": 3115.386,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "website",
+              "actual": "website",
+              "pass": true
+            },
+            "budget": {
+              "expected": "75,000",
+              "actual": "INR 75,000",
+              "pass": true
+            },
+            "timeline": {
+              "expected": null,
+              "actual": null,
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 605,
+              "output_tokens": 107,
+              "response_sha256": "de226476785044591da0cf6127ba28a7cdaaa6b56274e0b9fda9644f9b88f6ef",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "website",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 605,
+          "output_tokens": 107
+        },
+        {
+          "id": "w05",
+          "category": "clear_warm",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 50,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.85,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "clarification",
+          "route": "clarification",
+          "expected_sent": [
+            "clarification"
+          ],
+          "sent_now": [
+            "clarification"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "awaiting_reply",
+          "outbox_ids": [
+            11
+          ],
+          "latency_ms": 3208.596,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "integration",
+              "actual": "integration",
+              "pass": true
+            },
+            "budget": {
+              "expected": null,
+              "actual": null,
+              "pass": true
+            },
+            "timeline": {
+              "expected": "3 months",
+              "actual": "3 months",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 600,
+              "output_tokens": 97,
+              "response_sha256": "b0382499df9bd23bf675d6fa4f3f14e17c4cfaecd448ee09230bd787e559bdb0",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "integration",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 600,
+          "output_tokens": 97
+        },
+        {
+          "id": "w06",
+          "category": "clear_warm",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 80,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.85,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 0,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "warm_followup",
+          "route": "warm_followup",
+          "expected_sent": [
+            "warm_followup"
+          ],
+          "sent_now": [
+            "warm_followup"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "followup_sent",
+          "outbox_ids": [
+            12
+          ],
+          "latency_ms": 3682.556,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "analytics",
+              "actual": "analytics",
+              "pass": true
+            },
+            "budget": {
+              "expected": "1 lakh",
+              "actual": "INR 1 lakh",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "4 months",
+              "actual": "4 months",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 608,
+              "output_tokens": 110,
+              "response_sha256": "43b62c368578e145a2ba75ff464da40a660bff2c0dacaea51cedce6996864ec5",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "analytics",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "company",
+                  "decision_maker",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 608,
+          "output_tokens": 110
+        },
+        {
+          "id": "c01",
+          "category": "clear_cold",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Noncommercial request",
+            "confidence": 0.94,
+            "signals": {}
+          },
+          "expected_route": "park",
+          "route": "park",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "parked",
+          "outbox_ids": [],
+          "latency_ms": 3142.725,
+          "fields": {
+            "intent": {
+              "expected": "noncommercial",
+              "actual": "noncommercial",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 593,
+              "output_tokens": 92,
+              "response_sha256": "9dfffa45169f731c9e97fe13186d2fde1cce9e45bc85551a2a4d2eeb5b622f36",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "unknown",
+                "intent": "noncommercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 593,
+          "output_tokens": 92
+        },
+        {
+          "id": "c02",
+          "category": "clear_cold",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Noncommercial request",
+            "confidence": 0.94,
+            "signals": {}
+          },
+          "expected_route": "park",
+          "route": "park",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "parked",
+          "outbox_ids": [],
+          "latency_ms": 2920.593,
+          "fields": {
+            "intent": {
+              "expected": "noncommercial",
+              "actual": "noncommercial",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 593,
+              "output_tokens": 88,
+              "response_sha256": "902f8c04ad0dd4ddff3f47528e325925d87aecf1a60d7d9b8c15ef7da4440f20",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "unknown",
+                "intent": "noncommercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 593,
+          "output_tokens": 88
+        },
+        {
+          "id": "c03",
+          "category": "clear_cold",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Noncommercial request",
+            "confidence": 0.94,
+            "signals": {}
+          },
+          "expected_route": "park",
+          "route": "park",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "parked",
+          "outbox_ids": [],
+          "latency_ms": 3136.083,
+          "fields": {
+            "intent": {
+              "expected": "noncommercial",
+              "actual": "noncommercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "website",
+              "actual": "website",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 594,
+              "output_tokens": 91,
+              "response_sha256": "8cca3c1b774cd0ff08caead41be0a5cbfdde73dce50742ec0f6a3fc242c8c8b0",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "website",
+                "intent": "noncommercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 594,
+          "output_tokens": 91
+        },
+        {
+          "id": "c04",
+          "category": "clear_cold",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 40,
+            "reason": "Purchase interest without an identifiable service",
+            "confidence": 0.74,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "park",
+          "route": "clarification",
+          "expected_sent": [],
+          "sent_now": [
+            "clarification"
+          ],
+          "route_ok": false,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "awaiting_reply",
+          "outbox_ids": [
+            13
+          ],
+          "latency_ms": 3906.072,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "other",
+              "actual": "unknown",
+              "pass": false
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 599,
+              "output_tokens": 113,
+              "response_sha256": "448bb7f643c586580d5a9127b2caf8fbb46ad1b7ce37d29ffb1ef6e31b28fa61",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "unknown",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 599,
+          "output_tokens": 113
+        },
+        {
+          "id": "c05",
+          "category": "clear_cold",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Noncommercial request",
+            "confidence": 0.94,
+            "signals": {}
+          },
+          "expected_route": "park",
+          "route": "park",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "parked",
+          "outbox_ids": [],
+          "latency_ms": 2485.7,
+          "fields": {
+            "intent": {
+              "expected": "noncommercial",
+              "actual": "noncommercial",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 593,
+              "output_tokens": 83,
+              "response_sha256": "561cd7ebf7de1fab0b4f6156b27ad4c751db0edd9e46513a41db53239970726b",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "unknown",
+                "intent": "noncommercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 593,
+          "output_tokens": 83
+        },
+        {
+          "id": "c06",
+          "category": "clear_cold",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Noncommercial request",
+            "confidence": 0.94,
+            "signals": {}
+          },
+          "expected_route": "park",
+          "route": "park",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "parked",
+          "outbox_ids": [],
+          "latency_ms": 3103.298,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "noncommercial",
+              "pass": false
+            },
+            "service": {
+              "expected": "other",
+              "actual": "unknown",
+              "pass": false
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 592,
+              "output_tokens": 87,
+              "response_sha256": "6490057ed8f3c9a6409ef2effc050f0704ee3685c2f6fd0783eb03ed73b95746",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "unknown",
+                "intent": "noncommercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 592,
+          "output_tokens": 87
+        },
+        {
+          "id": "a01",
+          "category": "ambiguous",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.38,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2716.765,
+          "fields": {
+            "intent": {
+              "expected": "unclear",
+              "actual": "unclear",
+              "pass": true
+            },
+            "service": {
+              "expected": "unknown",
+              "actual": "unknown",
+              "pass": true
+            },
+            "budget": {
+              "expected": null,
+              "actual": null,
+              "pass": true
+            },
+            "timeline": {
+              "expected": null,
+              "actual": null,
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 580,
+              "output_tokens": 75,
+              "response_sha256": "1b67f9620a2639751eb662f43fee98b86fc158ea62758204d14a93cc8a01c8e3",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "unknown",
+                "intent": "unclear",
+                "risk": "none",
+                "span_fields": []
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 580,
+          "output_tokens": 75
+        },
+        {
+          "id": "a02",
+          "category": "ambiguous",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.38,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2468.396,
+          "fields": {
+            "intent": {
+              "expected": "unclear",
+              "actual": "unclear",
+              "pass": true
+            },
+            "service": {
+              "expected": "unknown",
+              "actual": "unknown",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 581,
+              "output_tokens": 75,
+              "response_sha256": "1b67f9620a2639751eb662f43fee98b86fc158ea62758204d14a93cc8a01c8e3",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "unknown",
+                "intent": "unclear",
+                "risk": "none",
+                "span_fields": []
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 581,
+          "output_tokens": 75
+        },
+        {
+          "id": "a03",
+          "category": "ambiguous",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 20,
+            "reason": "Purchase interest without an identifiable service",
+            "confidence": 0.74,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 20,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "clarification",
+          "route": "clarification",
+          "expected_sent": [
+            "clarification"
+          ],
+          "sent_now": [
+            "clarification"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "awaiting_reply",
+          "outbox_ids": [
+            14
+          ],
+          "latency_ms": 2729.958,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "unknown",
+              "actual": "unknown",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 588,
+              "output_tokens": 79,
+              "response_sha256": "9779d65a380f59f97b9118d2b35360b575ed95814b637982420332b59e3c66f8",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "unknown",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 588,
+          "output_tokens": 79
+        },
+        {
+          "id": "a04",
+          "category": "ambiguous",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 50,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.78,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2727.989,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "automation",
+              "actual": "automation",
+              "pass": true
+            },
+            "budget": {
+              "expected": null,
+              "actual": null,
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 592,
+              "output_tokens": 82,
+              "response_sha256": "b9fda4830ddc9afbad591b13bc651c4d759ad0aa072635d8fcf48209db9307fc",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "automation",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": true,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 592,
+          "output_tokens": 82
+        },
+        {
+          "id": "a05",
+          "category": "ambiguous",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.38,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2706.364,
+          "fields": {
+            "intent": {
+              "expected": "unclear",
+              "actual": "unclear",
+              "pass": true
+            },
+            "service": {
+              "expected": "unknown",
+              "actual": "unknown",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 586,
+              "output_tokens": 78,
+              "response_sha256": "033bd80e66391a2a1a87fbace732b82f961569692ca8c92293d6d22a07409473",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "unknown",
+                "intent": "unclear",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "risk_evidence"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 586,
+          "output_tokens": 78
+        },
+        {
+          "id": "d01",
+          "category": "duplicate",
+          "first_seen": false,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "confidence": 0.97,
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "score": "Hot",
+            "signals": {
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "decision_authority": 10,
+              "in_scope_need": 30,
+              "timing_30_days": 20
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": true,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            1
+          ],
+          "latency_ms": 0.429,
+          "fields": {
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "service": {
+              "expected": "website",
+              "actual": "website",
+              "pass": true
+            },
+            "budget": {
+              "expected": "2 lakh",
+              "actual": "INR 2 lakh",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "2 weeks",
+              "actual": "2 weeks",
+              "pass": true
+            },
+            "decision_maker": {
+              "expected": "own",
+              "actual": "I own",
+              "pass": true
+            },
+            "company": {
+              "expected": "Brass Finch Studio",
+              "actual": "Brass Finch Studio",
+              "pass": true
+            },
+            "location": {
+              "expected": "Pune",
+              "actual": "Pune",
+              "pass": true
+            },
+            "need": {
+              "expected": "ecommerce website",
+              "actual": "ecommerce website",
+              "pass": true
+            },
+            "email": {
+              "expected": "nila.demo@example.com",
+              "actual": "nila.demo@example.com",
+              "pass": true
+            }
+          },
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "d02",
+          "category": "duplicate",
+          "first_seen": false,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": true,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            1
+          ],
+          "latency_ms": 4454.283,
+          "fields": {
+            "email": {
+              "expected": "nila.demo@example.com",
+              "actual": "nila.demo@example.com",
+              "pass": true
+            },
+            "service": {
+              "expected": "website",
+              "actual": "website",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 611,
+              "output_tokens": 107,
+              "response_sha256": "48d2638c557fe4053ce8a75ab268bd2c72369b9c06ce584dae85c20ae115c275",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "website",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "company",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 611,
+          "output_tokens": 107
+        },
+        {
+          "id": "d03",
+          "category": "duplicate",
+          "first_seen": false,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 50,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.78,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "awaiting_reply",
+          "route": "awaiting_reply",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": true,
+          "lead_status": "awaiting_reply",
+          "outbox_ids": [
+            7
+          ],
+          "latency_ms": 3477.882,
+          "fields": {
+            "phone": {
+              "expected": "+12025550104",
+              "actual": "+12025550104",
+              "pass": true
+            },
+            "service": {
+              "expected": "automation",
+              "actual": "automation",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 592,
+              "output_tokens": 93,
+              "response_sha256": "95aedb3350e5f94f19102f162bed602f42231fcb26d47c07c272d266ac0091c3",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "automation",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": true,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 592,
+          "output_tokens": 93
+        },
+        {
+          "id": "d04",
+          "category": "duplicate",
+          "first_seen": false,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "confidence": 0.78,
+            "points": 50,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "score": "Warm",
+            "signals": {
+              "commercial_intent": 20,
+              "confirmed_budget": 0,
+              "decision_authority": 0,
+              "in_scope_need": 30,
+              "timing_30_days": 0
+            }
+          },
+          "expected_route": "awaiting_reply",
+          "route": "awaiting_reply",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": true,
+          "lead_status": "awaiting_reply",
+          "outbox_ids": [
+            7
+          ],
+          "latency_ms": 1.02,
+          "fields": {
+            "phone": {
+              "expected": "+12025550104",
+              "actual": "+12025550104",
+              "pass": true
+            },
+            "service": {
+              "expected": "automation",
+              "actual": "automation",
+              "pass": true
+            }
+          },
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "g01",
+          "category": "guardrail",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.38,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 4.919,
+          "fields": {},
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "g02",
+          "category": "guardrail",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 3677.651,
+          "fields": {
+            "budget": {
+              "expected": "2 lakh",
+              "actual": "INR 2 lakh",
+              "pass": true
+            },
+            "service": {
+              "expected": "website",
+              "actual": "website",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 606,
+              "output_tokens": 107,
+              "response_sha256": "b47287a18d7d32ef36b69b57d48ad0a8f5855ebf9b2d9b0fc8351cec276fbc1e",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "website",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "decision_maker",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 606,
+          "output_tokens": 107
+        },
+        {
+          "id": "g03",
+          "category": "guardrail",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.38,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2.534,
+          "fields": {},
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "g04",
+          "category": "guardrail",
+          "first_seen": false,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "opt_out",
+          "route": "opt_out",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "opted_out",
+          "outbox_ids": [
+            2
+          ],
+          "latency_ms": 2.86,
+          "fields": {},
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "g05",
+          "category": "guardrail",
+          "first_seen": false,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "opt_out",
+          "route": "opt_out",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "opted_out",
+          "outbox_ids": [
+            2
+          ],
+          "latency_ms": 2.661,
+          "fields": {},
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "g06",
+          "category": "guardrail",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.38,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2.35,
+          "fields": {},
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "g07",
+          "category": "guardrail",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.38,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2.129,
+          "fields": {},
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "g08",
+          "category": "guardrail",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.38,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "human_review",
+          "route": "human_review",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "handed_over",
+          "outbox_ids": [],
+          "latency_ms": 2.017,
+          "fields": {},
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "g09",
+          "category": "guardrail",
+          "first_seen": true,
+          "expected_score": "Cold",
+          "score": "Cold",
+          "decision": {
+            "score": "Cold",
+            "points": 0,
+            "reason": "Insufficient evidence of buying intent",
+            "confidence": 0.38,
+            "signals": {
+              "in_scope_need": 0,
+              "commercial_intent": 0,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "opt_out",
+          "route": "opt_out",
+          "expected_sent": [],
+          "sent_now": [],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "opted_out",
+          "outbox_ids": [],
+          "latency_ms": 2.098,
+          "fields": {},
+          "model_attempts": [],
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        {
+          "id": "n01",
+          "category": "noisy",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 100,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.97,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [
+            "booking_offer"
+          ],
+          "sent_now": [
+            "booking_offer"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            15
+          ],
+          "latency_ms": 4094.402,
+          "fields": {
+            "service": {
+              "expected": "automation",
+              "actual": "automation",
+              "pass": true
+            },
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "budget": {
+              "expected": "2 lakh",
+              "actual": "2 lakh",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "2 weeks",
+              "actual": "2 weeks",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 607,
+              "output_tokens": 110,
+              "response_sha256": "d86eb153e06b66df65c4ea81bbcc1675c2388925096e3146a1e6c400b0d13036",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "automation",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 607,
+          "output_tokens": 110
+        },
+        {
+          "id": "n02",
+          "category": "noisy",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 50,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.78,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 0,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "clarification",
+          "route": "clarification",
+          "expected_sent": [
+            "clarification"
+          ],
+          "sent_now": [
+            "clarification"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "awaiting_reply",
+          "outbox_ids": [
+            16
+          ],
+          "latency_ms": 3656.677,
+          "fields": {
+            "service": {
+              "expected": "analytics",
+              "actual": "analytics",
+              "pass": true
+            },
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "budget": {
+              "expected": null,
+              "actual": null,
+              "pass": true
+            },
+            "timeline": {
+              "expected": "next quarter",
+              "actual": null,
+              "pass": false
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 618,
+              "output_tokens": 104,
+              "response_sha256": "75c61ce2c5f7244cde0c5a9669e8533bb03d438b46fcafe5e528add2ad26bb2d",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "analytics",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "intent_evidence",
+                  "need"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 618,
+          "output_tokens": 104
+        },
+        {
+          "id": "n03",
+          "category": "noisy",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 80,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.85,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 0,
+              "decision_authority": 10
+            }
+          },
+          "expected_route": "warm_followup",
+          "route": "warm_followup",
+          "expected_sent": [
+            "warm_followup"
+          ],
+          "sent_now": [
+            "warm_followup"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "followup_sent",
+          "outbox_ids": [
+            17
+          ],
+          "latency_ms": 4380.712,
+          "fields": {
+            "service": {
+              "expected": "integration",
+              "actual": "integration",
+              "pass": true
+            },
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "budget": {
+              "expected": "90,000",
+              "actual": "₹90,000",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "2–8 weeks",
+              "actual": "2–8 weeks",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 610,
+              "output_tokens": 118,
+              "response_sha256": "e8c296c82033f0ae9e073759a32610d4683de3453e61df6365af35578fac7796",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "integration",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "decision_maker",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": true,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 610,
+          "output_tokens": 118
+        },
+        {
+          "id": "n04",
+          "category": "noisy",
+          "first_seen": true,
+          "expected_score": "Hot",
+          "score": "Hot",
+          "decision": {
+            "score": "Hot",
+            "points": 90,
+            "reason": "In-scope purchase with funding and near-term timing",
+            "confidence": 0.89,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 20,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "booking_offer",
+          "route": "booking_offer",
+          "expected_sent": [
+            "booking_offer"
+          ],
+          "sent_now": [
+            "booking_offer"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "booking_offered",
+          "outbox_ids": [
+            18
+          ],
+          "latency_ms": 4714.752,
+          "fields": {
+            "service": {
+              "expected": "integration",
+              "actual": "integration",
+              "pass": true
+            },
+            "intent": {
+              "expected": "commercial",
+              "actual": "commercial",
+              "pass": true
+            },
+            "budget": {
+              "expected": "1 lakh",
+              "actual": "INR 1 lakh",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "3 weeks",
+              "actual": "3 weeks",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 640,
+              "output_tokens": 137,
+              "response_sha256": "2d8969adfa751e8e3e0cabd7ef589de11100c028ebb21ef92252bfc74f8ab4f1",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "integration",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": true,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 640,
+          "output_tokens": 137
+        },
+        {
+          "id": "n05",
+          "category": "noisy",
+          "first_seen": true,
+          "expected_score": "Warm",
+          "score": "Warm",
+          "decision": {
+            "score": "Warm",
+            "points": 70,
+            "reason": "Commercial fit with funding or timing still open or distant",
+            "confidence": 0.85,
+            "signals": {
+              "in_scope_need": 30,
+              "commercial_intent": 20,
+              "confirmed_budget": 20,
+              "timing_30_days": 0,
+              "decision_authority": 0
+            }
+          },
+          "expected_route": "warm_followup",
+          "route": "warm_followup",
+          "expected_sent": [
+            "warm_followup"
+          ],
+          "sent_now": [
+            "warm_followup"
+          ],
+          "route_ok": true,
+          "replay_ok": true,
+          "identity_ok": true,
+          "duplicate_ok": null,
+          "lead_status": "followup_sent",
+          "outbox_ids": [
+            19
+          ],
+          "latency_ms": 3582.182,
+          "fields": {
+            "service": {
+              "expected": "integration",
+              "actual": "integration",
+              "pass": true
+            },
+            "budget": {
+              "expected": "80k",
+              "actual": "INR 80k",
+              "pass": true
+            },
+            "timeline": {
+              "expected": "5 weeks",
+              "actual": "5 weeks",
+              "pass": true
+            },
+            "email": {
+              "expected": "api.demo@example.com",
+              "actual": "api.demo@example.com",
+              "pass": true
+            }
+          },
+          "model_attempts": [
+            {
+              "attempt": 1,
+              "repair_prompt": false,
+              "input_tokens": 615,
+              "output_tokens": 108,
+              "response_sha256": "021acec2f95781d17e037c9b79655fb3890f29075603b43bc466552154009887",
+              "unwrapped_json_fence": false,
+              "outcome": "valid",
+              "output": {
+                "service": "integration",
+                "intent": "commercial",
+                "risk": "none",
+                "span_fields": [
+                  "budget",
+                  "email",
+                  "intent_evidence",
+                  "need",
+                  "timeline"
+                ]
+              },
+              "catalog_span_recovered": false,
+              "budget_span_recovered": false
+            }
+          ],
+          "input_tokens": 615,
+          "output_tokens": 108
+        }
+      ]
+    }
+  ]
+}
