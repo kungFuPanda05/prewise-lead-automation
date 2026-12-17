@@ -5,6 +5,7 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from threading import Event
 
 from leadflow.extractor import Completion, Extractor, ModelFailure
 from leadflow.schema import Status, normalize
@@ -129,6 +130,37 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(future["lead_id"], initial["lead_id"])
         self.assertEqual([m["status"] for m in flow.inspect(future["lead_id"])["outbox"]], ["cancelled"])
         self.assertEqual(len(self.model.messages), 1)
+
+    def test_opt_out_wins_while_an_inference_for_that_contact_is_running(self):
+        started = Event()
+        resume = Event()
+        fixture = self.model
+
+        class SlowModel:
+            name = fixture.name
+
+            def complete(self, messages, schema):
+                started.set()
+                if not resume.wait(5):
+                    raise RuntimeError("test inference was never released")
+                return fixture.complete(messages, schema)
+
+        flow = self.make_flow(SlowModel())
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            pending = pool.submit(flow.ingest, event("slow"))
+            try:
+                self.assertTrue(started.wait(5))
+                self.now += timedelta(seconds=1)
+                opted_out = flow.ingest(event("stop-while-busy", "Unsubscribe me."))
+                self.now += timedelta(seconds=1)
+            finally:
+                resume.set()
+            finished = pending.result(timeout=5)
+        self.assertEqual(opted_out["lead_id"], finished["lead_id"])
+        self.assertEqual(finished["status"], "opted_out")
+        fresh = flow.inspect(finished["lead_id"])
+        self.assertGreater(fresh["updated_at"], fresh["created_at"])
+        self.assertFalse(fresh["outbox"])
 
     def test_opt_out_accepts_an_explicit_body_address_without_the_model(self):
         initial = self.flow.ingest(event("reach"))

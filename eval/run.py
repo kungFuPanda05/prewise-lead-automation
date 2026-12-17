@@ -210,7 +210,7 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     runs = []
     with TemporaryDirectory(prefix="leadflow-eval-") as tmp:
-        for variant in args.prompt or ["v1", "v2"]:
+        for variant in dict.fromkeys(args.prompt or ["v1", "v2"]):
             def progress(index, row, variant=variant):
                 print(f"{variant} {index:02d}/{len(cases)} {row['id']} {row['score']}/{row['route']} "
                       f"({row['latency_ms']:.0f} ms)", flush=True)

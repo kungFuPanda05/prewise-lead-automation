@@ -90,7 +90,7 @@ class Workflow:
         self.delivery_check = delivery_check
 
     def ingest(self, event: LeadEvent) -> dict:
-        now = self.clock()
+        received_at = stamp(self.clock())
         fingerprint = digest(to_json(event.model_dump(mode="json")))
         try:
             previous = self.store.run(lambda conn: prior_result(conn, event, fingerprint))
@@ -106,11 +106,12 @@ class Workflow:
             qualified = (skip_model(event, inspection) if blocked or booking_choice
                          else self.extractor.qualify(event, inspection))
             result = self.store.run(
-                lambda conn: self._accept(conn, event, fingerprint, qualified, booking_choice, now), write=True
+                lambda conn: self._accept(conn, event, fingerprint, qualified, booking_choice, received_at),
+                write=True,
             )
         except CRMUnavailable as error:
             self.store.spool({"stage": "crm", "code": str(error), "state": "source_retry_required",
-                              "source": event.source, "fingerprint": fingerprint, "ts": stamp(now)})
+                              "source": event.source, "fingerprint": fingerprint, "ts": stamp(self.clock())})
             raise
 
         if not result["replayed"]:
@@ -122,11 +123,12 @@ class Workflow:
                 pass
         return result
 
-    def _accept(self, conn, event, fingerprint, qualified: Qualified, choice, now: datetime) -> dict:
+    def _accept(self, conn, event, fingerprint, qualified: Qualified, choice, received_at: str) -> dict:
         previous = prior_result(conn, event, fingerprint)
         if previous:
             return previous
 
+        now = self.clock()
         when = stamp(now)
         matches = find_matches(conn, qualified.contact)
         lead = Lead.get(conn, matches[0]) if matches else Lead.new(conn, event.source, when)
@@ -134,7 +136,7 @@ class Workflow:
 
         audit(conn, lead.id, when, "intake", {
             "source": event.source, "channel": event.channel, "fingerprint": fingerprint,
-            "message_chars": len(event.message), "contact_fields": sorted(event.contact.model_dump(exclude_none=True)),
+            "received_at": received_at, "message_chars": len(event.message), "contact_fields": sorted(event.contact.model_dump(exclude_none=True)),
         })
         audit(conn, lead.id, when, "qualification", {
             "model": qualified.model, "prompt": qualified.prompt, "risk": qualified.risk,
@@ -175,7 +177,7 @@ class Workflow:
         }
         audit(conn, lead.id, when, "decision", {"route": route, **result["decision"]})
         conn.execute("INSERT INTO inbound VALUES (?, ?, ?, ?, ?, ?)",
-                     (event.source, event.event_id, fingerprint, lead.id, to_json(result), when))
+                     (event.source, event.event_id, fingerprint, lead.id, to_json(result), received_at))
         return result
 
     def _process(self, conn, lead: Lead, event: LeadEvent, qualified: Qualified, choice, now: datetime) -> str:
