@@ -111,9 +111,13 @@ def budget_evidence(text: str, span: str | None) -> str | None:
     if quoted is None:
         return None
     for sentence in re.split(r"(?<=[.!?;])\s+", text):
-        if quoted.casefold() in sentence.casefold() and UNCONFIRMED_BUDGET.search(sentence):
-            # Preserve a nearby qualifier even if the model returned only the amount.
-            return sentence
+        start = sentence.casefold().find(quoted.casefold())
+        qualifier = UNCONFIRMED_BUDGET.search(sentence)
+        if start >= 0 and qualifier:
+            # Preserve the nearby qualifier without storing unrelated parts of the sentence.
+            left = min(start, qualifier.start())
+            right = max(start + len(quoted), qualifier.end())
+            return sentence[left:right] if right - left <= 120 else qualifier[0]
     return quoted
 
 
