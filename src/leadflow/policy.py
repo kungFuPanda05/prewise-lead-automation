@@ -53,7 +53,7 @@ RELATIVE_TIME = re.compile(r"\b(\d{1,3}|one|two|three|four|five|six|seven)\s*[- 
 NUMBER_WORDS = dict(zip(("one", "two", "three", "four", "five", "six", "seven"), range(1, 8)))
 AUTHORITY = re.compile(
     r"\b(?:owner|founder|co-founder|ceo|director|sign off|sign-off|"
-    r"final decision|i approve|i decide|i sign|decision[- ]maker|budget holder)\b", re.I,
+    r"final decision|i approve|i decide|i sign|i own|decision[- ]maker|budget holder)\b", re.I,
 )
 NO_AUTHORITY = re.compile(r"\b(?:not|can't|cannot|won't|don't|awaiting)\b", re.I)
 

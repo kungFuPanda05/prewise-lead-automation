@@ -108,6 +108,46 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(parked["decision"]["score"], "Warm")
         self.assertEqual(len(parked["outbox"]), 1)
 
+    def test_generic_quote_evidence_recovers_the_actual_catalog_need(self):
+        class GenericEvidenceModel(FixtureModel):
+            def complete(self, messages, schema):
+                response = super().complete(messages, schema)
+                data = json.loads(response.text)
+                data.update(service="automation", need="quote", intent="commercial", intent_evidence="want to hire")
+                return Completion(json.dumps(data))
+
+        flow = self.make_flow(GenericEvidenceModel())
+        receipt = flow.ingest(event("quote", "We want to hire a team to automate intake. Can we get a quote?"))
+        self.assertEqual(receipt["decision"]["score"], "Warm")
+        self.assertEqual(receipt["status"], "awaiting_reply")
+        self.assertTrue(receipt["attempts"][0]["catalog_span_recovered"])
+
+    def test_model_only_opt_out_suggestion_requires_human_review(self):
+        class OptOutGuess(FixtureModel):
+            def complete(self, messages, schema):
+                response = super().complete(messages, schema)
+                data = json.loads(response.text)
+                data.update(risk="opt_out", risk_evidence="we want")
+                return Completion(json.dumps(data))
+
+        receipt = self.make_flow(OptOutGuess()).ingest(event("guess"))
+        self.assertEqual(receipt["route"], "human_review")
+        self.assertEqual(receipt["status"], "handed_over")
+        self.assertFalse(self.snapshot(receipt)["outbox"])
+
+    def test_funding_can_be_recovered_from_an_explicit_confirmation(self):
+        text = HOT.replace("Budget INR 2 lakh.", "Our budget is approved.")
+        receipt = self.flow.ingest(event("budget-approved", text))
+        self.assertEqual(receipt["decision"]["score"], "Hot")
+        self.assertEqual(self.snapshot(receipt)["qualification"]["budget"], "budget is approved")
+        self.assertTrue(receipt["attempts"][0]["budget_span_recovered"])
+
+    def test_third_party_quote_does_not_count_as_the_buyers_budget(self):
+        text = HOT.replace("Budget INR 2 lakh.", "The other agency offered INR 2 lakh.")
+        receipt = self.flow.ingest(event("budget-third-party", text))
+        self.assertEqual(receipt["decision"]["score"], "Warm")
+        self.assertIsNone(self.snapshot(receipt)["qualification"]["budget"])
+
     def test_tentative_budget_is_not_treated_as_confirmed_when_the_model_quotes_the_amount(self):
         text = HOT.replace("Budget INR 2 lakh.", "Budget INR 2 lakh is tentative and not approved.")
         receipt = self.flow.ingest(event("budget-tentative", text))

@@ -12,11 +12,31 @@ from urllib.request import Request, urlopen
 
 from pydantic import ValidationError
 
-from .policy import SERVICE_WORDS, UNCONFIRMED_BUDGET, Inspection
+from .policy import APPROVED_BUDGET, AUTHORITY, SERVICE_WORDS, UNCONFIRMED_BUDGET, Inspection, funded
 from .schema import EMAIL, PHONE, Contact, Extraction, Intent, LeadEvent, Qualification, Risk, ServiceType
 
 PROMPTS = Path(__file__).with_name("prompts")
 VARIANTS = ("v1", "v2")
+BUYING_LANGUAGE = re.compile(
+    r"\b(?:want|need|hire|quote|proposal|looking for|could you|can you|would like|build|"
+    r"set up|launch|purchase|karwana|chahiye)\b|चाहते|चाहिए", re.I,
+)
+SENTENCE_BREAK = re.compile(r"(?<=[.!?;।])\s+")
+AMOUNT = re.compile(
+    r"(?:[₹$€£]|\b(?:INR|USD|EUR|GBP|Rs\.?)\s*)\s*\d[\d,.]*"
+    r"(?:\s*(?:k|lakh|lakhs|lac|crore)\b)?"
+    r"|\b\d[\d,.]*\s*(?:lakh|lakhs|lac|crore|USD|INR|rupees)\b", re.I,
+)
+FUNDING_CONTEXT = re.compile(
+    r"\b(?:budget|funds|funding|set aside|allocated)\b|\b(?:we|i) have\s*[$₹€£]", re.I,
+)
+THIRD_PARTY_PRICE = re.compile(
+    r"\b(?:invoice|other agency|competitor|quoted us|previously paid|their price)\b", re.I,
+)
+FIRST_PERSON_AUTHORITY = re.compile(
+    r"\b(?:I own|I sign off|I approve|I decide)\b"
+    r"|\b(?:I[’']m|I am|main)\s+[^.!?;]{0,42}?\b(?:owner|founder|co-founder|ceo|director)\b", re.I,
+)
 
 
 @dataclass
@@ -106,35 +126,87 @@ def body_contact(text: str, attr: str, span: str | None) -> str | None:
         return None
 
 
-def budget_evidence(text: str, span: str | None) -> str | None:
+def budget_evidence(text: str, span: str | None, intent: Intent) -> str | None:
     quoted = proven(text, span)
-    if quoted is None:
-        return None
-    for sentence in re.split(r"(?<=[.!?;])\s+", text):
-        start = sentence.casefold().find(quoted.casefold())
+    candidates = set()
+    for sentence in SENTENCE_BREAK.split(text):
+        match = re.search(re.escape(quoted), sentence, re.I) if quoted else None
+        if THIRD_PARTY_PRICE.search(sentence):
+            if match:
+                quoted = None
+            continue
         qualifier = UNCONFIRMED_BUDGET.search(sentence)
-        if start >= 0 and qualifier:
-            # Preserve the nearby qualifier without storing unrelated parts of the sentence.
-            left = min(start, qualifier.start())
-            right = max(start + len(quoted), qualifier.end())
-            return sentence[left:right] if right - left <= 120 else qualifier[0]
+        if qualifier:
+            if match:
+                left = min(match.start(), qualifier.start())
+                right = max(match.end(), qualifier.end())
+                return sentence[left:right] if right - left <= 120 else qualifier[0]
+            continue
+        if intent != Intent.COMMERCIAL:
+            continue
+        approval = APPROVED_BUDGET.search(sentence)
+        if approval:
+            candidates.add(approval[0])
+        amounts = [item[0].rstrip(".,") for item in AMOUNT.finditer(sentence)]
+        if len(amounts) == 1:
+            amount = amounts[0]
+            standalone = re.fullmatch(re.escape(amount) + r"(?:\s+(?:hai|है))?[.!?।]?", sentence.strip(), re.I)
+            if FUNDING_CONTEXT.search(sentence) or standalone:
+                candidates.add(amount)
+    if funded(quoted):
+        return quoted
+    if len(candidates) == 1:
+        return next(iter(candidates))
     return quoted
 
 
-def ground(event: LeadEvent, inspection: Inspection, extraction: Extraction) -> tuple[Qualification, Contact, Risk]:
+def recover_catalog_need(text: str, service: ServiceType, intent_evidence: str) -> str | None:
+    for sentence in SENTENCE_BREAK.split(text):
+        cue = SERVICE_WORDS[service].search(sentence)
+        if cue and (BUYING_LANGUAGE.search(sentence) or intent_evidence.casefold() in sentence.casefold()):
+            start = max(0, cue.start() - 55)
+            return sentence[start:cue.end() + 45].strip()
+    return None
+
+
+def ground(event: LeadEvent, inspection: Inspection, extraction: Extraction) -> tuple[Qualification, Contact, Risk, bool]:
     text = inspection.text
     need = proven(text, extraction.need)
     service = extraction.service
-    if not need or (service in SERVICE_WORDS and not SERVICE_WORDS[service].search(need)):
+    intent_evidence = proven(text, extraction.intent_evidence)
+    intent = extraction.intent if intent_evidence else Intent.UNCLEAR
+    recovered = False
+    if service in SERVICE_WORDS and (not need or not SERVICE_WORDS[service].search(need)):
+        if intent == Intent.COMMERCIAL and intent_evidence:
+            supported = recover_catalog_need(text, service, intent_evidence)
+            if supported:
+                need = supported
+                recovered = True
+        if not recovered:
+            service = ServiceType.UNKNOWN
+    if service == ServiceType.UNKNOWN and intent == Intent.COMMERCIAL and intent_evidence:
+        matches = [(category, span) for category in SERVICE_WORDS
+                   if (span := recover_catalog_need(text, category, intent_evidence))]
+        if len(matches) == 1:
+            service, need = matches[0]
+            recovered = True
+    if not need:
         service = ServiceType.UNKNOWN
-    intent = extraction.intent if proven(text, extraction.intent_evidence) else Intent.UNCLEAR
+
     risk = inspection.risk
     if risk == Risk.NONE and proven(text, extraction.risk_evidence):
-        risk = extraction.risk
+        # A model-only opt-out suggestion holds outreach for review. Explicit policy
+        # detection is required before permanently suppressing the identity.
+        risk = Risk.SENSITIVE if extraction.risk == Risk.OPT_OUT else extraction.risk
+    authority = proven(text, extraction.decision_maker)
+    if intent == Intent.COMMERCIAL and (not authority or not AUTHORITY.search(authority)):
+        explicit_role = FIRST_PERSON_AUTHORITY.search(text)
+        if explicit_role:
+            authority = explicit_role[0]
     facts = Qualification(
         service=service, intent=intent, need=need,
-        budget=budget_evidence(text, extraction.budget), timeline=proven(text, extraction.timeline),
-        decision_maker=proven(text, extraction.decision_maker),
+        budget=budget_evidence(text, extraction.budget, intent), timeline=proven(text, extraction.timeline),
+        decision_maker=authority,
         company=event.company or proven(text, extraction.company),
         location=event.location or proven(text, extraction.location),
     )
@@ -142,7 +214,7 @@ def ground(event: LeadEvent, inspection: Inspection, extraction: Extraction) -> 
         "email": event.contact.email or body_contact(text, "email", proven(text, extraction.email)),
         "phone": event.contact.phone or body_contact(text, "phone", proven(text, extraction.phone)),
     })
-    return facts, contact, risk
+    return facts, contact, risk, recovered
 
 
 def skip_model(event: LeadEvent, inspection: Inspection) -> Qualified:
@@ -203,9 +275,10 @@ class Extractor:
                 fenced = re.fullmatch(r"```(?:json)?\s*([\s\S]*?)\s*```", raw, re.I)
                 entry["unwrapped_json_fence"] = bool(fenced)
                 value = Extraction.model_validate_json(fenced[1] if fenced else raw)
-                entry.update(outcome="valid", output=model_summary(value))
+                facts, contact, risk, recovered = ground(event, inspection, value)
+                entry.update(outcome="valid", output=model_summary(value), catalog_span_recovered=recovered,
+                             budget_span_recovered=bool(facts.budget and facts.budget != proven(inspection.text, value.budget)))
                 attempts.append(entry)
-                facts, contact, risk = ground(event, inspection, value)
                 return Qualified(facts, contact, risk, self.model.name, self.version, attempts)
             except ValidationError as error:
                 entry.update(outcome="invalid_schema",
