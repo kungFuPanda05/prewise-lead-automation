@@ -1,0 +1,1 @@
+Your previous response could not be validated. Extract again from the same input. Return a single JSON object with every required key and no extra keys or Markdown. Use null for an unknown span. Each non-unclear intent and non-none risk needs supporting words copied exactly from the message.

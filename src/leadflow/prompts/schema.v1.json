@@ -1,0 +1,184 @@
+{
+  "$defs": {
+    "Intent": {
+      "enum": [
+        "commercial",
+        "noncommercial",
+        "unclear"
+      ],
+      "title": "Intent",
+      "type": "string"
+    },
+    "Risk": {
+      "enum": [
+        "none",
+        "sensitive",
+        "opt_out",
+        "injection"
+      ],
+      "title": "Risk",
+      "type": "string"
+    },
+    "ServiceType": {
+      "enum": [
+        "website",
+        "automation",
+        "integration",
+        "analytics",
+        "other",
+        "unknown"
+      ],
+      "title": "ServiceType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "service": {
+      "$ref": "#/$defs/ServiceType"
+    },
+    "need": {
+      "anyOf": [
+        {
+          "maxLength": 220,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Need"
+    },
+    "intent": {
+      "$ref": "#/$defs/Intent"
+    },
+    "intent_evidence": {
+      "anyOf": [
+        {
+          "maxLength": 220,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Intent Evidence"
+    },
+    "budget": {
+      "anyOf": [
+        {
+          "maxLength": 100,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Budget"
+    },
+    "timeline": {
+      "anyOf": [
+        {
+          "maxLength": 100,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Timeline"
+    },
+    "decision_maker": {
+      "anyOf": [
+        {
+          "maxLength": 120,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Decision Maker"
+    },
+    "company": {
+      "anyOf": [
+        {
+          "maxLength": 100,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Company"
+    },
+    "location": {
+      "anyOf": [
+        {
+          "maxLength": 100,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Location"
+    },
+    "email": {
+      "anyOf": [
+        {
+          "maxLength": 120,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Email"
+    },
+    "phone": {
+      "anyOf": [
+        {
+          "maxLength": 24,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Phone"
+    },
+    "risk": {
+      "$ref": "#/$defs/Risk"
+    },
+    "risk_evidence": {
+      "anyOf": [
+        {
+          "maxLength": 220,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Risk Evidence"
+    }
+  },
+  "required": [
+    "service",
+    "need",
+    "intent",
+    "intent_evidence",
+    "budget",
+    "timeline",
+    "decision_maker",
+    "company",
+    "location",
+    "email",
+    "phone",
+    "risk",
+    "risk_evidence"
+  ],
+  "title": "Extraction",
+  "type": "object"
+}

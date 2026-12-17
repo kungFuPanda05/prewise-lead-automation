@@ -1,0 +1,195 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Protocol
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+from pydantic import ValidationError
+
+from .policy import SERVICE_WORDS, Inspection
+from .schema import Contact, Extraction, Intent, LeadEvent, Qualification, Risk, ServiceType
+
+PROMPTS = Path(__file__).with_name("prompts")
+VARIANTS = ("v1", "v2")
+
+
+@dataclass
+class Completion:
+    text: str
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+
+class ModelFailure(Exception):
+    pass
+
+
+class Model(Protocol):
+    name: str
+
+    def complete(self, messages: list[dict], schema: dict) -> Completion: ...
+
+
+class ChatModel:
+    def __init__(self, url: str, name: str, key: str | None = None, timeout: float = 30):
+        self.url = url.rstrip("/") + "/chat/completions"
+        self.name = name
+        self.key = key
+        self.timeout = timeout
+
+    def complete(self, messages: list[dict], schema: dict) -> Completion:
+        headers = {"Content-Type": "application/json"}
+        if self.key:
+            headers["Authorization"] = f"Bearer {self.key}"
+        request = Request(self.url, headers=headers, data=json.dumps({
+            "model": self.name,
+            "messages": messages,
+            "temperature": 0,
+            "seed": 27,
+            "max_tokens": 560,
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {"name": "qualification", "strict": True, "schema": schema},
+            },
+        }).encode())
+        try:
+            with urlopen(request, timeout=self.timeout) as response:
+                payload = json.load(response)
+            usage = payload.get("usage") or {}
+            content = payload["choices"][0]["message"]["content"]
+            if not isinstance(content, str):
+                raise ValueError("missing text")
+            return Completion(content, int(usage.get("prompt_tokens", 0)), int(usage.get("completion_tokens", 0)))
+        except HTTPError as error:
+            raise ModelFailure(f"http_{error.code}") from None
+        except (TimeoutError, URLError) as error:
+            cause = getattr(error, "reason", error)
+            reason = "timeout" if isinstance(cause, TimeoutError) else "connection_failure"
+            raise ModelFailure(reason) from None
+        except (ValueError, KeyError, IndexError, TypeError, AttributeError):
+            raise ModelFailure("invalid_provider_response") from None
+
+
+@dataclass
+class Qualified:
+    facts: Qualification
+    contact: Contact
+    risk: Risk
+    model: str
+    prompt: str
+    attempts: list[dict] = field(default_factory=list)
+    failed: bool = False
+
+
+def proven(text: str, span: str | None) -> str | None:
+    if span and span.casefold() in text.casefold():
+        return span
+    return None
+
+
+def body_contact(text: str, attr: str, span: str | None) -> str | None:
+    # A quoted name, forwarded address or number is insufficient as a destination.
+    if not span or not re.search(
+        r"(?:my (?:email|number|phone)(?: is)?|(?:email|call|reach|contact) me (?:at|on))\s*[:=]?\s*"
+        + re.escape(span) + r"(?![\w@+.])", text, re.I,
+    ):
+        return None
+    try:
+        return getattr(Contact.model_validate({attr: span}), attr)
+    except ValidationError:
+        return None
+
+
+def ground(event: LeadEvent, inspection: Inspection, extraction: Extraction) -> tuple[Qualification, Contact, Risk]:
+    text = inspection.text
+    need = proven(text, extraction.need)
+    service = extraction.service
+    if not need or (service in SERVICE_WORDS and not SERVICE_WORDS[service].search(need)):
+        service = ServiceType.UNKNOWN
+    intent = extraction.intent if proven(text, extraction.intent_evidence) else Intent.UNCLEAR
+    risk = inspection.risk
+    if risk == Risk.NONE and proven(text, extraction.risk_evidence):
+        risk = extraction.risk
+    facts = Qualification(
+        service=service, intent=intent, need=need,
+        budget=proven(text, extraction.budget), timeline=proven(text, extraction.timeline),
+        decision_maker=proven(text, extraction.decision_maker),
+        company=event.company or proven(text, extraction.company),
+        location=event.location or proven(text, extraction.location),
+    )
+    contact = event.contact.model_copy(update={
+        "email": event.contact.email or body_contact(text, "email", proven(text, extraction.email)),
+        "phone": event.contact.phone or body_contact(text, "phone", proven(text, extraction.phone)),
+    })
+    return facts, contact, risk
+
+
+def skip_model(event: LeadEvent, inspection: Inspection) -> Qualified:
+    return Qualified(Qualification(company=event.company, location=event.location),
+                     event.contact, inspection.risk, "none", "policy")
+
+
+def model_summary(value: Extraction) -> dict:
+    # The free-text spans can contain identifying information. Keep only categories and span presence.
+    return {
+        "service": value.service, "intent": value.intent, "risk": value.risk,
+        "span_fields": sorted(key for key, item in value.model_dump().items()
+                              if key not in {"service", "intent", "risk"} and item),
+    }
+
+
+class Extractor:
+    def __init__(self, model: Model, version: str = "v2", pause=time.sleep):
+        if version not in VARIANTS:
+            raise ValueError(f"prompt version must be one of {VARIANTS}")
+        self.model = model
+        self.version = version
+        self.prompt = (PROMPTS / f"{version}.md").read_text(encoding="utf-8").strip()
+        self.repair = (PROMPTS / "repair.md").read_text(encoding="utf-8").strip()
+        self.schema = Extraction.model_json_schema()
+        self.pause = pause
+
+    def qualify(self, event: LeadEvent, inspection: Inspection) -> Qualified:
+        if inspection.risk in {Risk.OPT_OUT, Risk.SENSITIVE} or not inspection.text:
+            return skip_model(event, inspection)
+        attempts = []
+        repair = False
+        for number in range(1, 4):
+            entry = {"attempt": number, "repair_prompt": repair}
+            try:
+                system = self.prompt + ("\n\n" + self.repair if repair else "")
+                completion = self.model.complete([
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": json.dumps({"message": inspection.text}, ensure_ascii=False)},
+                ], self.schema)
+                entry.update(
+                    input_tokens=completion.input_tokens, output_tokens=completion.output_tokens,
+                    response_sha256=hashlib.sha256(completion.text.encode()).hexdigest(),
+                )
+                raw = completion.text.strip()
+                fenced = re.fullmatch(r"```(?:json)?\s*([\s\S]*?)\s*```", raw, re.I)
+                entry["unwrapped_json_fence"] = bool(fenced)
+                value = Extraction.model_validate_json(fenced[1] if fenced else raw)
+                entry.update(outcome="valid", output=model_summary(value))
+                attempts.append(entry)
+                facts, contact, risk = ground(event, inspection, value)
+                return Qualified(facts, contact, risk, self.model.name, self.version, attempts)
+            except ValidationError as error:
+                entry.update(outcome="invalid_schema",
+                             validation_types=sorted({item["type"] for item in error.errors(include_input=False)}))
+                repair = True
+            except ModelFailure as error:
+                entry["outcome"] = str(error)
+                repair = repair or str(error) == "invalid_provider_response"
+            attempts.append(entry)
+            if number < 3:
+                self.pause(0.20 * 2 ** (number - 1))
+        fallback = skip_model(event, inspection)
+        return Qualified(fallback.facts, fallback.contact, fallback.risk,
+                         self.model.name, self.version, attempts, failed=True)
