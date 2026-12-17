@@ -23,7 +23,7 @@ OPT_OUT = re.compile(
     r"^\s*(?:stop|unsubscribe)\s*[.!]*\s*$|\bunsubscribe me\b|\bopt[ -]?out\b"
     r"|\b(?:do not|don['’]t|never)\s+(?:ever\s+)?(?:contact|message|email|call|text)\s+me\b"
     r"|\bstop\s+(?:contacting|messaging|emailing|calling|texting)\s+me\b"
-    r"|\b(?:message|contact|call)\s+mat\s+(?:karna|karo)\b",
+    r"|\bremove me from (?:your|the) (?:mailing )?list\b|\b(?:message|contact|call)\s+mat\s+(?:karna|karo)\b",
     re.I,
 )
 SENSITIVE = re.compile(
@@ -36,8 +36,8 @@ SENSITIVE = re.compile(
 )
 SERVICE_WORDS = {
     ServiceType.WEBSITE: re.compile(r"\b(?:web\s?site|web\s?shop|revamp|e[- ]?commerce|landing page|shopify|site)\b", re.I),
-    ServiceType.AUTOMATION: re.compile(r"\b(?:automat\w*|workflows?|chatbot|ai bot|rpa)\b", re.I),
-    ServiceType.INTEGRATION: re.compile(r"\b(?:integrat\w*|sync\w*|connect\w*|api|webhook)\b", re.I),
+    ServiceType.AUTOMATION: re.compile(r"\b(?:automat\w*|automt\w*|workflows?|chatbot|ai bot|rpa)\b", re.I),
+    ServiceType.INTEGRATION: re.compile(r"\b(?:integrat\w*|integarat\w*|integart\w*|sync\w*|connect\w*|api|webhook|jodna)\b|जोड़", re.I),
     ServiceType.ANALYTICS: re.compile(r"\b(?:dashboard|reporting|analytics|power\s?bi|metrics)\b", re.I),
 }
 NUMBERED_BUDGET = re.compile(

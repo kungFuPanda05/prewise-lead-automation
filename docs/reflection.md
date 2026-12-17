@@ -1,0 +1,7 @@
+# Reflection
+
+The main design choice was to put language understanding inside a narrow extraction contract. A model can recognize that “2 weeks mein chahiye” describes timing, while a quoted evidence check, a rule-based score and approved templates make the resulting action traceable. For a small sales team, seeing why a lead was held or routed is valuable when reviewing a busy inbox.
+
+The sandbox gets repeatability from SQLite and a local model. There is no marginal model API charge on the evaluated local setup. The model download, machine time and electricity are separate costs. Inference dominates the latency of normal intake. The opt-out and obvious sensitive paths skip inference so suppression and handover can proceed quickly. The evaluation report records per-event times and token counts for both prompts.
+
+The hardest cases are informal wording, uncertain time ranges, and inconsistent identity data across channels. An exact evidence requirement makes the automation conservative and can send credible buyers to review. Synthetic labels provide consistent checks and still leave uncertainty about an agency's actual inbox, particularly for code-switching and subtle complaints. I'd next run a shadow pilot, compare outcomes with coordinator labels, and review missed Hot leads and false qualification together. Before enabling live delivery I would add verified channel identity, secure contact storage, provider-backed idempotency and a calendar adapter that can reserve and check slots under concurrent demand.

@@ -43,9 +43,13 @@ def offer_copy(slots: list[str]) -> str:
     return f"We can discuss your project in a 30-minute Google Meet consultation. {options} Reply {reply} to request a slot. We will confirm after checking availability."
 
 
+def demo_meeting_url(reference: str) -> str:
+    return f"https://meet.example.com/{reference.lower()}"
+
+
 def confirmation_copy(slot: str, reference: str) -> str:
     return (f"Your 30-minute Google Meet consultation is reserved in our demo calendar for {display_slot(slot)}. "
-            f"Demo booking reference {reference}. This is a simulated reservation.")
+            f"Demo booking reference {reference}. Sandbox meeting URL {demo_meeting_url(reference)}.")
 
 
 def warm_copy(q: Qualification) -> str:
@@ -54,8 +58,10 @@ def warm_copy(q: Qualification) -> str:
             "so we can suggest what to discuss in an initial consultation.")
 
 
-def clarify_copy(questions: list[str]) -> str:
-    return "Thanks for your enquiry. " + " ".join(questions)
+def clarify_copy(q: Qualification, questions: list[str]) -> str:
+    label = SERVICE_LABELS.get(q.service)
+    greeting = f"Thanks for asking about your {label}." if label else "Thanks for your enquiry."
+    return greeting + " " + " ".join(questions)
 
 
 def queued_count(conn, lead_id: str) -> int:

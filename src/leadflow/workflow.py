@@ -6,7 +6,7 @@ from typing import Callable
 
 from .extractor import Extractor, Qualified, skip_model
 from .messages import (
-    BUSINESS_ZONE, CLARIFY_HOURS, MESSAGE_CAP, clarify_copy, confirmation_copy, new_slots, offer_copy,
+    BUSINESS_ZONE, CLARIFY_HOURS, MESSAGE_CAP, clarify_copy, confirmation_copy, demo_meeting_url, new_slots, offer_copy,
     queue, queued_count, warm_copy,
 )
 from .policy import REVIEW_THRESHOLD, inspect_message, open_questions, private_channel, score_lead
@@ -254,7 +254,7 @@ class Workflow:
             return handover(conn, lead, when, "prior_outreach_cancelled")
         questions = open_questions(q)
         kind = "clarification" if questions else "warm_followup"
-        body = clarify_copy(questions) if questions else warm_copy(q)
+        body = clarify_copy(q, questions) if questions else warm_copy(q)
         if queue(conn, lead.id, when, kind, channel, body):
             return kind
         return handover(conn, lead, when, "message_limit_reached")
@@ -378,6 +378,7 @@ class Workflow:
             ]
             sources = [row[0] for row in conn.execute(
                 "SELECT DISTINCT source FROM inbound WHERE lead_id=? ORDER BY source", (lead_id,))]
+            booking = conn.execute("SELECT start_at,reference FROM bookings WHERE lead_id=?", (lead_id,)).fetchone()
             return {
                 "id": lead.id, "source": lead.source, "sources": sources, "status": lead.status,
                 "owner": lead.owner, "created_at": lead.created_at, "updated_at": lead.updated_at,
@@ -387,8 +388,8 @@ class Workflow:
                 "outbox": [dict(row) for row in conn.execute(
                     "SELECT id,kind,channel,body,status,attempts,run_at FROM outbox WHERE lead_id=? ORDER BY id",
                     (lead_id,))],
-                "booking": next((dict(row) for row in conn.execute(
-                    "SELECT start_at,reference FROM bookings WHERE lead_id=?", (lead_id,))), None),
+                "booking": {**dict(booking), "venue": "google_meet_simulation",
+                            "meeting_url": demo_meeting_url(booking["reference"])} if booking else None,
                 "activity": history,
             }
         return self.store.run(read)
