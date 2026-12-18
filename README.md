@@ -43,6 +43,8 @@ Use `leadctl inspect LEAD_ID` for a lead's status, outbound copy, calendar and a
 
 ## Hosted demo
 
+[Open the interactive hosted demo](https://prewise-lead-automation-mu.vercel.app).
+
 The hosted reviewer demo runs the four synthetic scenarios through the same qualification, scoring, SQLite and outbox code. It uses captured responses from the local Qwen model so a reviewer can run the cases without an API key. Each case gets a fresh database. Open the activity history to see the state changes, or run the live Qwen workflow locally with the commands above.
 
 `uv run --locked uvicorn app:app --host 127.0.0.1 --port 8091` runs this demo locally.
