@@ -45,11 +45,11 @@ Use `leadctl inspect LEAD_ID` for a lead's status, outbound copy, calendar and a
 
 ## Hosted demo
 
-[Open the interactive hosted demo](https://prewise-lead-automation-mu.vercel.app).
+[Open the live hosted demo](https://prewise-lead-automation-mu.vercel.app).
 
-The hosted reviewer demo runs the four synthetic scenarios through the same qualification, scoring, SQLite and outbox code. It uses captured responses from the local Qwen model so a reviewer can run the cases without an API key. Each case gets a fresh database. Open the activity history to see the state changes, or run the live Qwen workflow locally with the commands above.
+The public demo runs the four synthetic cases on Vercel. Gemini 3.1 Flash-Lite qualifies eligible enquiries, and a private Vercel Blob store keeps the SQLite CRM across requests and deployments. Open a case to see its score, simulated delivery and activity history. The [deployment health endpoint](https://prewise-lead-automation-mu.vercel.app/health) identifies the active model and CRM mode.
 
-`uv run --locked uvicorn app:app --host 127.0.0.1 --port 8091` runs this demo locally.
+`uv run --locked uvicorn app:app --host 127.0.0.1 --port 8091` runs the recorded demo locally when live mode is unset.
 
 ### Deploy live Gemini
 
