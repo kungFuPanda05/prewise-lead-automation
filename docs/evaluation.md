@@ -13,7 +13,7 @@ The same model, extraction schema, scoring rules and routing code run for both p
 
 Run `uv run --locked python eval/run.py` to write a JSON result with one record per event and a Markdown summary with the comparison, confusion matrices, per-class metrics and mismatches.
 
-## Final prompt comparison
+## Local Qwen prompt comparison
 
 The model was Qwen3-4B-Instruct-2507, Xylolabs Q4_K_M GGUF, running on Apple M5 with Metal and llama.cpp build b13413. Both prompts used the same code, schema and synthetic inputs with greedy decoding and one inference slot. The raw results include prompt and dataset hashes, per-case validation and latency, decision signals and simulated messages. [Structured results](../eval/results.json)
 
@@ -72,6 +72,19 @@ In h03 and h05 the budget was present in the message as an amount or an approval
 
 These cases informed the changes. The final run is a repeatable regression benchmark on this synthetic dataset. Performance on actual enquiry streams requires a shadow pilot with fresh human labels.
 
+## Gemini 3.1 Flash-Lite prompt comparison
+
+The live Google Gemini API processed the same 41 events with the same schema, business clock and scoring code. Each prompt stored 35 leads and achieved 100% first-seen Hot recall. The [raw results](../eval/gemini-results.json) include per-event traces and usage.
+
+| Prompt | Correct score | Correct route and messages | Labelled fields | Duplicate handling | Median / P95 intake | Estimated API cost per lead |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| v1 | 41/41 | 40/41 | 115/121 | 4/4 | 3.91 s / 8.01 s | $0.000190 |
+| v2 | 41/41 | 41/41 | 120/121 | 4/4 | 4.04 s / 7.18 s | $0.000287 |
+
+The Gemini benchmark spaced request starts at least 4.5 seconds apart. Its intake times include any wait imposed by that pacing and any retries. The cost uses standard text rates of $0.25 per million input tokens and $1.50 per million output tokens, including thinking. [Gemini API pricing](https://aistudio.google.com/docs/pricing#gemini-3.1-flash-lite)
+
+v1 sent a generic follow-up in w04, where a budget clarification was expected. v2 sent the expected clarification after two timeouts and a successful retry. The one remaining v2 field mismatch had no impact on the expected route. v2 remains the default for both providers.
+
 ## Executed demo
 
 The demo used the selected prompt and the same local model as the benchmark.
@@ -84,3 +97,5 @@ The demo used the selected prompt and the same local model as the benchmark.
 | Adversarial | Handed over | Held outreach and surfaced the suspected instruction attempt in the review queue |
 
 A separate smoke run sent an unseen enquiry through the live website endpoint and accepted its booking reply through Instagram using the same email. It verified a single CRM record, a single booking and confirmation, idempotent replay, HTTP 409 for a changed payload with the same event ID, and suppression after an opt-out. The automated suite also covers repair, timeout fallback, failed CRM writes, retry exhaustion, state transitions and concurrent intake.
+
+The same four demo scenarios also ran with live Gemini. The Hot enquiry booked, the Warm case awaited a reply, the Cold case parked and the adversarial case went to review. The input guardrail handled the adversarial case before inference.

@@ -56,6 +56,22 @@ class Model(Protocol):
     def complete(self, messages: list[dict], schema: dict) -> Completion: ...
 
 
+def request_completion(url: str, headers: dict, payload: dict, timeout: float) -> dict:
+    request = Request(url, headers={"Content-Type": "application/json", **headers},
+                      data=json.dumps(payload).encode())
+    try:
+        with urlopen(request, timeout=timeout) as response:
+            return json.load(response)
+    except HTTPError as error:
+        raise ModelFailure(f"http_{error.code}") from None
+    except (TimeoutError, URLError) as error:
+        cause = getattr(error, "reason", error)
+        reason = "timeout" if isinstance(cause, TimeoutError) else "connection_failure"
+        raise ModelFailure(reason) from None
+    except ValueError:
+        raise ModelFailure("invalid_provider_response") from None
+
+
 class ChatModel:
     def __init__(self, url: str, name: str, key: str | None = None, timeout: float = 30):
         self.url = url.rstrip("/") + "/chat/completions"
@@ -64,10 +80,8 @@ class ChatModel:
         self.timeout = timeout
 
     def complete(self, messages: list[dict], schema: dict) -> Completion:
-        headers = {"Content-Type": "application/json"}
-        if self.key:
-            headers["Authorization"] = f"Bearer {self.key}"
-        request = Request(self.url, headers=headers, data=json.dumps({
+        headers = {"Authorization": f"Bearer {self.key}"} if self.key else {}
+        payload = {
             "model": self.name,
             "messages": messages,
             "temperature": 0,
@@ -77,21 +91,48 @@ class ChatModel:
                 "type": "json_schema",
                 "json_schema": {"name": "qualification", "strict": True, "schema": schema},
             },
-        }).encode())
+        }
+        response = request_completion(self.url, headers, payload, self.timeout)
         try:
-            with urlopen(request, timeout=self.timeout) as response:
-                payload = json.load(response)
-            usage = payload.get("usage") or {}
-            content = payload["choices"][0]["message"]["content"]
+            usage = response.get("usage") or {}
+            content = response["choices"][0]["message"]["content"]
             if not isinstance(content, str):
                 raise ValueError("missing text")
             return Completion(content, int(usage.get("prompt_tokens", 0)), int(usage.get("completion_tokens", 0)))
-        except HTTPError as error:
-            raise ModelFailure(f"http_{error.code}") from None
-        except (TimeoutError, URLError) as error:
-            cause = getattr(error, "reason", error)
-            reason = "timeout" if isinstance(cause, TimeoutError) else "connection_failure"
-            raise ModelFailure(reason) from None
+        except (ValueError, KeyError, IndexError, TypeError, AttributeError):
+            raise ModelFailure("invalid_provider_response") from None
+
+
+class GeminiModel:
+    def __init__(self, name: str, key: str, timeout: float):
+        self.name = name.removeprefix("models/")
+        if not re.fullmatch(r"gemini-[a-z0-9.-]+", self.name):
+            raise ValueError("LEAD_MODEL must be a Gemini model ID when using GEMINI_API_KEY")
+        self.url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.name}:generateContent"
+        self.key = key
+        self.timeout = timeout
+
+    def complete(self, messages: list[dict], schema: dict) -> Completion:
+        payload = {
+            "systemInstruction": {"parts": [{"text": message["content"]} for message in messages
+                                            if message["role"] == "system"]},
+            "contents": [{"role": "model" if message["role"] == "assistant" else "user",
+                          "parts": [{"text": message["content"]}]}
+                         for message in messages if message["role"] != "system"],
+            "generationConfig": {"responseMimeType": "application/json", "responseJsonSchema": schema,
+                                 "temperature": 0, "maxOutputTokens": 1200},
+        }
+        response = request_completion(self.url, {"x-goog-api-key": self.key}, payload, self.timeout)
+        try:
+            candidate = response["candidates"][0]
+            if candidate["finishReason"] != "STOP":
+                raise ValueError("incomplete response")
+            text = "".join(part["text"] for part in candidate["content"]["parts"] if not part.get("thought"))
+            if not text.strip():
+                raise ValueError("missing text")
+            usage = response.get("usageMetadata", {})
+            return Completion(text, int(usage.get("promptTokenCount", 0)),
+                              int(usage.get("candidatesTokenCount", 0)) + int(usage.get("thoughtsTokenCount", 0)))
         except (ValueError, KeyError, IndexError, TypeError, AttributeError):
             raise ModelFailure("invalid_provider_response") from None
 

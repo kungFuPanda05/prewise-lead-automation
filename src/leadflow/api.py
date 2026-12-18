@@ -1,6 +1,9 @@
-from fastapi import FastAPI, HTTPException, Request
+from secrets import compare_digest
+
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.security import APIKeyHeader
 
 from .config import build_workflow
 from .schema import InstagramPayload, LeadEvent, WebsitePayload
@@ -8,8 +11,15 @@ from .store import CRMUnavailable, EventConflict
 from .workflow import Workflow
 
 
-def create_app(workflow: Workflow | None = None) -> FastAPI:
-    api = FastAPI(title="Lead automation sandbox", version="0.1.0")
+def create_app(workflow: Workflow | None = None, *, access_key: str | None = None) -> FastAPI:
+    key_header = APIKeyHeader(name="X-Lead-Access-Key", auto_error=False)
+
+    def require_access(supplied: str | None = Depends(key_header)):
+        if not supplied or not compare_digest(supplied.encode(), access_key.encode()):
+            raise HTTPException(401, "A valid access key is required")
+
+    dependencies = [Depends(require_access)] if access_key else []
+    api = FastAPI(title="Lead automation sandbox", version="0.1.0", dependencies=dependencies)
     flow = workflow or build_workflow()
 
     @api.exception_handler(RequestValidationError)

@@ -28,11 +28,11 @@
   @media (max-width: 490px) { nav { grid-template-columns: repeat(2, 1fr); } }
 </style>
 </head>
-<body>
+<body data-model="{{MODEL_MODE}}">
 <header>
   <h1>Lead automation demo</h1>
   <p>Run a synthetic enquiry through qualification, scoring, SQLite storage and simulated follow-up.</p>
-  <p><a href="https://github.com/kungFuPanda05/prewise-lead-automation">Source and setup</a> · <a href="https://github.com/kungFuPanda05/prewise-lead-automation/blob/main/docs/evaluation.md">Evaluation report</a></p>
+  <p><a href="https://github.com/kungFuPanda05/prewise-lead-automation">Source and setup</a> · <a href="https://github.com/kungFuPanda05/prewise-lead-automation/blob/main/docs/evaluation.md">Evaluation report</a>{{API_LINK}}</p>
 </header>
 <main>
   <nav aria-label="Synthetic demo cases">
@@ -41,9 +41,9 @@
     <button type="button" data-case="cold" aria-pressed="false">Cold</button>
     <button type="button" data-case="adversarial" aria-pressed="false">Adversarial</button>
   </nav>
-  <p id="notice">Each run uses recorded Qwen qualification output and a fresh SQLite database. Bookings and messages are simulated.</p>
-  <article id="result" aria-live="polite" aria-busy="true">
-    <h2 id="title">Running Hot lead</h2>
+  <p id="notice">{{NOTICE}}</p>
+  <article id="result" aria-live="polite" aria-busy="false">
+    <h2 id="title">Select a demo case</h2>
     <p id="detail" class="detail"></p>
     <p id="reason"></p>
     <section id="followups" hidden>
@@ -90,6 +90,13 @@
 
     try {
       const response = await fetch("./demo/" + name, { method: "POST" });
+      if (response.status === 429) {
+        if (run === latestRun) {
+          title.textContent = "Daily demo limit reached";
+          detail.textContent = "The allowance resets at midnight UTC.";
+        }
+        return;
+      }
       if (!response.ok) throw new Error("The demo returned HTTP " + response.status);
       const data = await response.json();
       if (run !== latestRun) return;
@@ -118,7 +125,7 @@
   }
 
   for (const button of buttons) button.addEventListener("click", () => runCase(button));
-  runCase(buttons[0]);
+  if (document.body.dataset.model === "recorded") runCase(buttons[0]);
 </script>
 </body>
 </html>
