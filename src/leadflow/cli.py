@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from pydantic import ValidationError
 
 from .config import build_workflow
+from .demo import SCENARIOS, run_scenario
 from .schema import normalize
 from .store import CRMUnavailable, EventConflict
 
@@ -18,26 +19,9 @@ def print_json(result) -> None:
 
 
 def demo(db: str | None, variant: str | None) -> dict:
-    dataset = json.loads(Path(__file__).with_name("demo.json").read_text(encoding="utf-8"))
-
     def run(path):
         flow = build_workflow(path, version=variant)
-        scenarios = {}
-        for label, case in dataset.items():
-            event = normalize(case["source"], case["payload"])
-            result = flow.ingest(event)
-            snapshot = flow.inspect(result["lead_id"])
-            entry = {"intake": result, "crm": snapshot}
-            if label == "hot" and snapshot["status"] == "booking_offered":
-                reply = normalize("website", {
-                    "submission_id": "demo-hot-book",
-                    "contact": case["payload"]["contact"],
-                    "enquiry": "BOOK 1",
-                })
-                entry["booking_reply"] = flow.ingest(reply)
-                entry["after_booking"] = flow.inspect(result["lead_id"])
-            scenarios[label] = entry
-        return scenarios
+        return {label: run_scenario(flow, label) for label in SCENARIOS}
 
     if db:
         return run(db)

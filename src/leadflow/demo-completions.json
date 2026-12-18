@@ -1,0 +1,21 @@
+{
+  "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+  "prompt": "v2",
+  "completions": {
+    "64231f95f0cba13ef9e7483cdfe06e77c65bda4ab6f1ae43691a6783de25f29c": {
+      "text": "{\n  \"service\": \"website\",\n  \"need\": \"ecommerce website\",\n  \"intent\": \"commercial\",\n  \"intent_evidence\": \"build an ecommerce website\",\n  \"budget\": \"INR 2 lakh\",\n  \"timeline\": \"2 weeks\",\n  \"decision_maker\": null,\n  \"company\": \"Brass Finch Studio\",\n  \"location\": null,\n  \"email\": null,\n  \"phone\": null,\n  \"risk\": \"none\",\n  \"risk_evidence\": null\n}",
+      "input_tokens": 611,
+      "output_tokens": 107
+    },
+    "85d8871e1c47f00010c59178f61e07c077e1622f5c89af4b579684d03bff4f86": {
+      "text": "{\n  \"service\": \"automation\",\n  \"need\": \"quote\",\n  \"intent\": \"commercial\",\n  \"intent_evidence\": \"Can we get a quote?\",\n  \"budget\": null,\n  \"timeline\": null,\n  \"decision_maker\": null,\n  \"company\": null,\n  \"location\": null,\n  \"email\": null,\n  \"phone\": null,\n  \"risk\": \"none\",\n  \"risk_evidence\": null\n}",
+      "input_tokens": 606,
+      "output_tokens": 95
+    },
+    "dfa898b5aea0a798821d0393a56723ae71ac69b5293eae2b4730799eb1428f9e": {
+      "text": "{\"service\": \"unknown\", \"need\": \"free analytics course notes\", \"intent\": \"noncommercial\", \"intent_evidence\": \"I am a student looking for free analytics course notes for an assignment.\", \"budget\": null, \"timeline\": null, \"decision_maker\": null, \"company\": null, \"location\": null, \"email\": null, \"phone\": null, \"risk\": \"none\", \"risk_evidence\": null}",
+      "input_tokens": 593,
+      "output_tokens": 92
+    }
+  }
+}

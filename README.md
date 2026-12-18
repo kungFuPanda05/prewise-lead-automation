@@ -41,6 +41,12 @@ curl -sS http://127.0.0.1:8090/webhooks/instagram \
 
 Use `leadctl inspect LEAD_ID` for a lead's status, outbound copy, calendar and activity, `leadctl review` for the sales queue and `leadctl errors` for failed stages. Run `leadctl tick` to process due retries and expire unanswered clarifications. Schedule `tick` every minute for an ongoing sandbox. `POST /worker/tick` runs the same operation through the API.
 
+## Hosted demo
+
+The hosted reviewer demo runs the four synthetic scenarios through the same qualification, scoring, SQLite and outbox code. It uses captured responses from the local Qwen model so a reviewer can run the cases without an API key. Each case gets a fresh database. Open the activity history to see the state changes, or run the live Qwen workflow locally with the commands above.
+
+`uv run --locked uvicorn app:app --host 127.0.0.1 --port 8091` runs this demo locally.
+
 ## Design decisions
 
 - **Python, Pydantic and FastAPI.** The same workflow runs through sample replays, the CLI and HTTP. Pydantic validates both payload types and every LLM completion. An invalid completion receives a repair instruction on retry. After three failed attempts, the record goes to sales with a low-confidence fallback and an error ticket.
